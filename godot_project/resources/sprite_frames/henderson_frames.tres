@@ -1,0 +1,139 @@
+[gd_resource type="SpriteFrames" load_steps=27 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_idle_0.png" id="i0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_idle_1.png" id="i1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_idle_2.png" id="i2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_idle_3.png" id="i3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_idle_4.png" id="i4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_walk_0.png" id="w0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_walk_1.png" id="w1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_walk_2.png" id="w2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_walk_3.png" id="w3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_walk_4.png" id="w4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_run_0.png" id="r0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_run_1.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_run_2.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_run_3.png" id="r3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_run_4.png" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_talk_0.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_talk_1.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_talk_2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_talk_3.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_talk_4.png" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_death_0.png" id="d0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_death_1.png" id="d1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_death_2.png" id="d2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_death_3.png" id="d3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_damage_0.png" id="dm0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/henderson/henderson_damage_1.png" id="dm1"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("i0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("i4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("w2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("w3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("w4")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("r0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("r4")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("t0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("t4")
+}],
+"loop": true,
+"name": &"talk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("d0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("d1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("d2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("d3")
+}],
+"loop": false,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("dm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("dm1")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 8.0
+}]

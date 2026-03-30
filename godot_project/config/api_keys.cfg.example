@@ -1,0 +1,9 @@
+; Anthropic API key config — copy this file to api_keys.cfg and fill in your key.
+; api_keys.cfg is in .gitignore and will never be committed.
+;
+; Get your key at: https://console.anthropic.com/
+; The Game Master uses one Claude Sonnet call per playthrough (~$0.02 each).
+; Without a key the game falls back to Ollama → cached scenarios → random fallback.
+
+[anthropic]
+api_key=YOUR_API_KEY_HERE

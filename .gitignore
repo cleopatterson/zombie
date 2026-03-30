@@ -1,0 +1,72 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.idea/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Unity asset meta files (keep tracked)
+# *.meta  # DO NOT ignore - Unity needs these
+
+# Builds (Unity)
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Godot build artifacts (keep builds/web/ for Railway deployment)
+godot_project/builds/web/*.import
+godot_project/build/
+godot_project/web_export/
+
+# Godot internal cache
+godot_project/.godot/
+
+# Crashlytics
+crashlytics-build.properties
+
+# Gemma model weights (too large for git)
+Assets/StreamingAssets/gemma-3.0-4b/*.bin
+Assets/StreamingAssets/gemma-3.0-4b/*.gguf
+Assets/StreamingAssets/gemma-3.0-4b/*.safetensors
+
+# Packages lock (auto-generated)
+Packages/packages-lock.json
+
+# Godot API keys — never commit the real file, only the .example template
+godot_project/config/api_keys.cfg
+
+# Godot scenario cache (user data, not source)
+godot_project/user/

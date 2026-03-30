@@ -1,0 +1,2031 @@
+[gd_scene format=3 uid="uid://bschool00001"]
+
+[ext_resource type="PackedScene" uid="uid://bplayer00001" path="res://prefabs/player.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bhud0000001" path="res://scenes/ui/hud.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://b4kpuh2ijg4b8" path="res://assets/backgrounds/school_new/props/prop_51.png" id="7_lsr7c"]
+[ext_resource type="Texture2D" uid="uid://bo70m833h4ne2" path="res://assets/backgrounds/school_new/props/prop_18.png" id="8_8ggcy"]
+[ext_resource type="Texture2D" uid="uid://cra3hlshe8hed" path="res://assets/backgrounds/school_new/props/prop_26.png" id="42_w1mrd"]
+[ext_resource type="Texture2D" uid="uid://dg0igermftlrt" path="res://assets/backgrounds/school_new/props/prop_30.png" id="44_72xqh"]
+[ext_resource type="Texture2D" uid="uid://be4mcal2l44lh" path="res://assets/backgrounds/school_new/props/prop_09.png" id="45_tqq2h"]
+[ext_resource type="Script" uid="uid://i1lk2jsn17re" path="res://scripts/world/ability_pickup.gd" id="ability_script"]
+[ext_resource type="Script" uid="uid://dhihdtabgos28" path="res://scripts/world/breakable_object.gd" id="breakable_script"]
+[ext_resource type="Texture2D" uid="uid://bufwkqrsnlbqk" path="res://assets/tilesets/styloo/cafeteria_1.png" id="cafe_sheet"]
+[ext_resource type="Texture2D" uid="uid://dxtly80ac0jvk" path="res://assets/backgrounds/school_new/classrooms/classroom_c1_full.png" id="classroom_c1"]
+[ext_resource type="Texture2D" uid="uid://cymkiic0e167y" path="res://assets/backgrounds/school_new/classrooms/classroom_empty_walls.png" id="classroom_empty"]
+[ext_resource type="Texture2D" uid="uid://dijyju37u6q1n" path="res://assets/backgrounds/school_new/classrooms/classroom_furnished.png" id="classroom_furnished"]
+[ext_resource type="Script" uid="uid://dc4m1nli3o74d" path="res://scripts/world/collectible_item.gd" id="collectible_script"]
+[ext_resource type="Script" uid="uid://ca8y8nxmb2kj6" path="res://scripts/world/consumable_pickup.gd" id="consumable_script"]
+[ext_resource type="PackedScene" uid="uid://bdialogue001" path="res://scenes/ui/dialogue_box.tscn" id="dialogue_box"]
+[ext_resource type="Script" uid="uid://oftjrfx2qluc" path="res://scripts/world/door.gd" id="door_script"]
+[ext_resource type="Script" uid="uid://cod2dr6fb7iwv" path="res://scripts/world/floor_door.gd" id="floor_door_script"]
+[ext_resource type="Script" uid="uid://4twe6grcwi4u" path="res://scripts/world/room_fog_manager.gd" id="fog_script"]
+[ext_resource type="PackedScene" path="res://prefabs/friend_npc.tscn" id="friend_npc_scene"]
+[ext_resource type="PackedScene" uid="uid://bgameover01" path="res://scenes/ui/game_over.tscn" id="gameover"]
+[ext_resource type="Texture2D" uid="uid://nw1ltb0ux1gh" path="res://assets/backgrounds/school_new/hallways/hallway_color1_clean.png" id="hallway_color1_clean"]
+[ext_resource type="Texture2D" uid="uid://cc20mjpsn3rc" path="res://assets/backgrounds/school_new/hallways/hallway_color1_props.png" id="hallway_color1_props"]
+[ext_resource type="Texture2D" uid="uid://c5lqr6earyudj" path="res://assets/backgrounds/school_new/hallways/hallway_color2_props.png" id="hallway_color2_props"]
+[ext_resource type="Texture2D" uid="uid://cxa24ui1i4wb4" path="res://assets/backgrounds/school_new/modular/mod_c1_5.png" id="mod_c1_lockers"]
+[ext_resource type="Texture2D" uid="uid://c0uak8jbe55ni" path="res://assets/backgrounds/school_new/modular/mod_c1_3.png" id="mod_c1_plain"]
+[ext_resource type="Texture2D" uid="uid://dn5o1q7i8m4im" path="res://assets/backgrounds/school_new/modular/mod_c2_5.png" id="mod_c2_lockers"]
+[ext_resource type="Texture2D" uid="uid://ch04d7f7ksg5p" path="res://assets/backgrounds/school_new/modular/mod_c2_3.png" id="mod_c2_plain"]
+[ext_resource type="PackedScene" uid="uid://bnpc000001" path="res://prefabs/npc.tscn" id="npc_scene"]
+[ext_resource type="Texture2D" uid="uid://b28yagxcobmjm" path="res://assets/tilesets/styloo/classroom_props_1.png" id="props_sheet"]
+[ext_resource type="Texture2D" uid="uid://cgsutk0tlxib0" path="res://assets/backgrounds/school_new/props/prop_47.png" id="prop_backpack"]
+[ext_resource type="Texture2D" uid="uid://cj07o5txsfyom" path="res://assets/backgrounds/school_new/props/prop_13.png" id="prop_chemical"]
+[ext_resource type="Texture2D" uid="uid://b6mkudyxddnxw" path="res://assets/backgrounds/school_new/props/prop_48.png" id="prop_double_doors"]
+[ext_resource type="Texture2D" uid="uid://defblt64uk742" path="res://assets/backgrounds/school_new/props/prop_54.png" id="prop_extinguisher"]
+[ext_resource type="Texture2D" uid="uid://cl4ngjo1rqiyt" path="res://assets/backgrounds/school_new/props/prop_28.png" id="prop_greenbag"]
+[ext_resource type="Texture2D" uid="uid://dxv8wg5agrwye" path="res://assets/backgrounds/school_new/props/prop_38.png" id="prop_keys"]
+[ext_resource type="Texture2D" uid="uid://b0gaibpn7k6le" path="res://assets/backgrounds/school_new/props/prop_44.png" id="prop_ruler"]
+[ext_resource type="Texture2D" uid="uid://vtj1b20af5u1" path="res://assets/backgrounds/school_new/props/prop_23.png" id="prop_sneakers"]
+[ext_resource type="Script" uid="uid://dxtyst6kt7sxp" path="res://scripts/world/room_door.gd" id="room_door_script"]
+[ext_resource type="Script" uid="uid://c56p236iwp0d1" path="res://scripts/ai/zombie_spawner.gd" id="spawner"]
+[ext_resource type="Texture2D" uid="uid://7i1ll2jx5h8n" path="res://assets/backgrounds/school_new/modular/mod_c1_4.png" id="stairdown_c1"]
+[ext_resource type="Texture2D" uid="uid://chswen8i22ong" path="res://assets/backgrounds/school_new/modular/mod_c2_4.png" id="stairdown_c2"]
+[ext_resource type="Texture2D" uid="uid://dtdxgtme1nk8g" path="res://assets/backgrounds/school_new/modular/mod_c1_6.png" id="stairwell_c1"]
+[ext_resource type="Texture2D" uid="uid://cn2cskqyk08k6" path="res://assets/backgrounds/school_new/modular/mod_c2_6.png" id="stairwell_c2"]
+[ext_resource type="Script" uid="uid://bt62t28qsyt8b" path="res://scripts/world/weapon_pickup.gd" id="weapon_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3p07j"]
+size = Vector2(173.69644, 38.599335)
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(4480, 24)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(32, 1600)
+
+[sub_resource type="RectangleShape2D" id="wall_seg_296"]
+size = Vector2(16, 225.375)
+
+[sub_resource type="RectangleShape2D" id="wall_seg_24"]
+size = Vector2(16, 24)
+
+[sub_resource type="CircleShape2D" id="interact_shape"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="door_interact_shape"]
+size = Vector2(20, 189)
+
+[sub_resource type="RectangleShape2D" id="blocker_shape"]
+size = Vector2(16, 156)
+
+[sub_resource type="RectangleShape2D" id="locker_shape"]
+size = Vector2(28, 72)
+
+[node name="SchoolHallway" type="Node2D" unique_id=2050739804]
+
+[node name="Bench" type="Sprite2D" parent="." unique_id=953660400]
+position = Vector2(250.0202, 1210.0626)
+scale = Vector2(0.36209723, 0.36209723)
+texture = ExtResource("props_sheet")
+region_enabled = true
+region_rect = Rect2(773, 829, 190, 155)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Bench" unique_id=124314084]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bench/StaticBody2D" unique_id=326002218]
+position = Vector2(-2.002716e-05, -57.898754)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_3p07j")
+one_way_collision = true
+
+[node name="Player" parent="." unique_id=1312147941 instance=ExtResource("1")]
+position = Vector2(-550, 1332)
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=183322021]
+z_index = -1
+
+[node name="GroundFloorBg" type="Sprite2D" parent="Backgrounds" unique_id=693625117]
+position = Vector2(1600, 1176)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("hallway_color1_props")
+
+[node name="GF_StairOverlay" type="Sprite2D" parent="Backgrounds" unique_id=185662856]
+position = Vector2(1000, 1176)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("stairwell_c1")
+
+[node name="GF_WallCover1" type="Sprite2D" parent="Backgrounds" unique_id=1487772057]
+position = Vector2(500, 1176)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("mod_c1_plain")
+
+[node name="GF_LockerCover1" type="Sprite2D" parent="Backgrounds" unique_id=1791534814]
+position = Vector2(370.65927, 1176)
+scale = Vector2(1.4746096, 1.674)
+texture = ExtResource("mod_c1_lockers")
+
+[node name="GF_LockerCover2" type="Sprite2D" parent="Backgrounds" unique_id=1720206893]
+position = Vector2(1804.5, 1174)
+scale = Vector2(1.2842896, 1.674)
+texture = ExtResource("mod_c1_lockers")
+
+[node name="Prop51" type="Sprite2D" parent="Backgrounds" unique_id=440921203]
+position = Vector2(65, 1230)
+texture = ExtResource("7_lsr7c")
+
+[node name="Prop18" type="Sprite2D" parent="Backgrounds" unique_id=939715596]
+position = Vector2(444, 1132)
+texture = ExtResource("8_8ggcy")
+
+[node name="FloorFill" type="ColorRect" parent="Backgrounds" unique_id=1939522857]
+visible = false
+offset_top = 802.0
+offset_right = 2560.0
+offset_bottom = 900.0
+color = Color(0.55, 0.4, 0.25, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Floor2Bg" type="Node2D" parent="Backgrounds" unique_id=2105587945]
+position = Vector2(0, 400)
+
+[node name="Floor1Bg" type="Sprite2D" parent="Backgrounds/Floor2Bg" unique_id=5259661]
+position = Vector2(1280, 376)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("hallway_color2_props")
+
+[node name="F1_StairOverlay1" type="Sprite2D" parent="Backgrounds/Floor2Bg" unique_id=1515775184]
+position = Vector2(953, 376)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("stairdown_c2")
+
+[node name="F1_StairOverlay2" type="Sprite2D" parent="Backgrounds/Floor2Bg" unique_id=1353945585]
+position = Vector2(1900, 376)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("stairwell_c2")
+
+[node name="F1_WallCover1" type="Sprite2D" parent="Backgrounds/Floor2Bg" unique_id=1272739451]
+position = Vector2(500, 376)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("mod_c2_plain")
+
+[node name="F1_LockerCover1" type="Sprite2D" parent="Backgrounds/Floor2Bg" unique_id=1423703086]
+position = Vector2(1467, 376)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("mod_c2_lockers")
+
+[node name="Prop19" type="Sprite2D" parent="Backgrounds/Floor2Bg" unique_id=1616600094]
+position = Vector2(764, 334)
+texture = ExtResource("8_8ggcy")
+
+[node name="FloorFill" type="ColorRect" parent="Backgrounds/Floor2Bg" unique_id=1843356522]
+visible = false
+offset_top = 700.0
+offset_right = 2560.0
+offset_bottom = 900.0
+color = Color(0.55, 0.4, 0.25, 1)
+
+[node name="Floor3Bg" type="Node2D" parent="Backgrounds" unique_id=1181876274]
+position = Vector2(0, 800)
+
+[node name="Floor2Bg" type="Sprite2D" parent="Backgrounds/Floor3Bg" unique_id=5048394]
+position = Vector2(900, -424)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("hallway_color1_clean")
+
+[node name="F2_StairOverlay" type="Sprite2D" parent="Backgrounds/Floor3Bg" unique_id=1816748109]
+position = Vector2(1850, -425.00003)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("stairdown_c1")
+
+[node name="F2_WallCover1" type="Sprite2D" parent="Backgrounds/Floor3Bg" unique_id=1969562720]
+position = Vector2(500, -424)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("mod_c1_plain")
+
+[node name="F2_LockerCover1" type="Sprite2D" parent="Backgrounds/Floor3Bg" unique_id=1998427000]
+position = Vector2(700, -424)
+scale = Vector2(1.674, 1.674)
+texture = ExtResource("mod_c1_lockers")
+
+[node name="FloorFill" type="ColorRect" parent="Backgrounds/Floor3Bg" unique_id=1023564228]
+visible = false
+offset_top = 700.0
+offset_right = 2560.0
+offset_bottom = 900.0
+color = Color(0.55, 0.4, 0.25, 1)
+
+[node name="BuildingFill" type="ColorRect" parent="Backgrounds" unique_id=1978876449]
+z_index = -2
+offset_left = -1396.0
+offset_top = -801.0
+offset_right = 3084.0
+offset_bottom = 969.0
+color = Color(0.18, 0.15, 0.12, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="FloorDividers" type="Node2D" parent="." unique_id=113523490]
+
+[node name="CeilingCap" type="ColorRect" parent="FloorDividers" unique_id=610021477]
+z_index = -1
+offset_left = -960.0
+offset_top = 130.0
+offset_right = 3520.0
+offset_bottom = 140.0
+color = Color(0.15, 0.13, 0.1, 1)
+
+[node name="FloorDivider1" type="ColorRect" parent="FloorDividers" unique_id=708413389]
+z_index = -1
+offset_left = -960.0
+offset_top = 534.0
+offset_right = 3520.0
+offset_bottom = 540.0
+color = Color(0.15, 0.13, 0.1, 0.6)
+
+[node name="FloorDivider2" type="ColorRect" parent="FloorDividers" unique_id=730970108]
+z_index = -1
+offset_left = -960.0
+offset_top = 934.0
+offset_right = 3520.0
+offset_bottom = 940.0
+color = Color(0.15, 0.13, 0.1, 0.6)
+
+[node name="FloorDivider3" type="ColorRect" parent="FloorDividers" unique_id=1716270360]
+visible = false
+z_index = -1
+offset_left = -960.0
+offset_top = 1340.0
+offset_right = 3520.0
+offset_bottom = 1346.0
+color = Color(0.15, 0.13, 0.1, 0.6)
+
+[node name="InterFloorFill1" type="ColorRect" parent="FloorDividers" unique_id=1072296587]
+z_index = 1
+offset_left = -960.0
+offset_top = 536.0
+offset_right = 3520.0
+offset_bottom = 540.0
+color = Color(0.1, 0.08, 0.06, 0.7)
+
+[node name="InterFloorFill2" type="ColorRect" parent="FloorDividers" unique_id=1377174450]
+z_index = 1
+offset_left = -960.0
+offset_top = 936.0
+offset_right = 3520.0
+offset_bottom = 940.0
+color = Color(0.1, 0.08, 0.06, 0.7)
+
+[node name="InterFloorFill3" type="ColorRect" parent="FloorDividers" unique_id=1635934002]
+visible = false
+z_index = 1
+offset_left = -960.0
+offset_top = 1345.0
+offset_right = 3520.0
+offset_bottom = 1349.0
+color = Color(0.1, 0.08, 0.06, 0.7)
+
+[node name="CeilingFill_Above_Mid" type="ColorRect" parent="FloorDividers" unique_id=1651491981]
+z_index = 2
+offset_left = -960.0
+offset_top = 536.0
+offset_right = 3520.0
+offset_bottom = 538.0
+color = Color(0.1, 0.08, 0.06, 0.5)
+
+[node name="CeilingFill_Above_Ground" type="ColorRect" parent="FloorDividers" unique_id=1957553128]
+z_index = 2
+offset_left = -960.0
+offset_top = 936.0
+offset_right = 3520.0
+offset_bottom = 938.0
+color = Color(0.1, 0.08, 0.06, 0.5)
+
+[node name="Props" type="Node2D" parent="." unique_id=2116216523]
+
+[node name="Lockers2" type="Sprite2D" parent="Props" unique_id=1496118614]
+position = Vector2(1051.5, 413.00003)
+scale = Vector2(1.0722222, 0.60294116)
+texture = ExtResource("props_sheet")
+region_enabled = true
+region_rect = Rect2(774, 29, 180, 136)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Props/Lockers2" unique_id=1466476175]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Lockers2/StaticBody2D" unique_id=740044956]
+position = Vector2(1.3990171, -46.439022)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_3p07j")
+one_way_collision = true
+
+[node name="Lockers3" type="Sprite2D" parent="Props" unique_id=2129963464]
+visible = false
+position = Vector2(2080, 400)
+texture = ExtResource("props_sheet")
+region_enabled = true
+region_rect = Rect2(774, 29, 180, 136)
+
+[node name="VendingMachine" type="Sprite2D" parent="Props" unique_id=1922328339]
+visible = false
+position = Vector2(2240, 314)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("cafe_sheet")
+region_enabled = true
+region_rect = Rect2(615, 679, 145, 317)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=986251237]
+
+[node name="Floor" type="StaticBody2D" parent="Platforms" unique_id=7945769]
+position = Vector2(1280, 536)
+
+[node name="FloorShape" type="CollisionShape2D" parent="Platforms/Floor" unique_id=2094871612]
+shape = SubResource("floor_shape")
+
+[node name="Floor2" type="StaticBody2D" parent="Platforms" unique_id=802195219]
+position = Vector2(1280, 936)
+
+[node name="Floor2Shape" type="CollisionShape2D" parent="Platforms/Floor2" unique_id=1225538128]
+shape = SubResource("floor_shape")
+
+[node name="Floor3" type="StaticBody2D" parent="Platforms" unique_id=617374974]
+position = Vector2(1280, 1336)
+
+[node name="Floor3Shape" type="CollisionShape2D" parent="Platforms/Floor3" unique_id=1445156837]
+position = Vector2(3, 11)
+shape = SubResource("floor_shape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Platforms" unique_id=472294198]
+position = Vector2(-976, 768)
+
+[node name="LeftWallShape" type="CollisionShape2D" parent="Platforms/LeftWall" unique_id=712092743]
+shape = SubResource("wall_shape")
+
+[node name="RightWall" type="StaticBody2D" parent="Platforms" unique_id=397762333]
+position = Vector2(3536, 768)
+
+[node name="RightWallShape" type="CollisionShape2D" parent="Platforms/RightWall" unique_id=170650911]
+shape = SubResource("wall_shape")
+
+[node name="HallwayWalls" type="Node2D" parent="Platforms" unique_id=1709017639]
+
+[node name="LeftWallAbove_Top" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=1522351392]
+position = Vector2(-8, 284)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/LeftWallAbove_Top" unique_id=1825708174]
+position = Vector2(8, -55.375)
+shape = SubResource("wall_seg_296")
+
+[node name="LeftWallAbove_Mid" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=2067518321]
+position = Vector2(-8, 684)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/LeftWallAbove_Mid" unique_id=1904582870]
+position = Vector2(8, -41)
+shape = SubResource("wall_seg_296")
+
+[node name="LeftWallAbove_Ground" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=1174810769]
+position = Vector2(-8, 1084)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/LeftWallAbove_Ground" unique_id=692908934]
+position = Vector2(8, -29.6875)
+shape = SubResource("wall_seg_296")
+
+[node name="LeftWallBelow_Ground" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=1273501880]
+position = Vector2(-8, 1348)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/LeftWallBelow_Ground" unique_id=1834364889]
+shape = SubResource("wall_seg_24")
+
+[node name="RightWallAbove_Top" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=1763378970]
+position = Vector2(2568, 284)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/RightWallAbove_Top" unique_id=1823783430]
+shape = SubResource("wall_seg_296")
+
+[node name="RightWallAbove_Mid" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=277037078]
+position = Vector2(2568, 684)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/RightWallAbove_Mid" unique_id=798556084]
+shape = SubResource("wall_seg_296")
+
+[node name="RightWallAbove_Ground" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=410005366]
+position = Vector2(2568, 1084)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/RightWallAbove_Ground" unique_id=105214509]
+shape = SubResource("wall_seg_296")
+
+[node name="RightWallBelow_Ground" type="StaticBody2D" parent="Platforms/HallwayWalls" unique_id=1835402828]
+position = Vector2(2568, 1348)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Platforms/HallwayWalls/RightWallBelow_Ground" unique_id=58646255]
+shape = SubResource("wall_seg_24")
+
+[node name="StairsUp_Ground" type="Area2D" parent="." unique_id=159392908]
+position = Vector2(1000, 1304)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("floor_door_script")
+target_lock_y = 750.0
+going_down = false
+
+[node name="DoorShape" type="CollisionShape2D" parent="StairsUp_Ground" unique_id=1188899177]
+shape = SubResource("interact_shape")
+
+[node name="DoorLabel" type="Label" parent="StairsUp_Ground" unique_id=1597839273]
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 50.0
+offset_bottom = -82.0
+theme_override_colors/font_color = Color(0.5, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "Stairs to 1F"
+horizontal_alignment = 1
+
+[node name="StairsDown_First_A" type="Area2D" parent="." unique_id=859796891]
+position = Vector2(1000, 904)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("floor_door_script")
+target_y = 1336.0
+target_lock_y = 1050.0
+
+[node name="DoorShape" type="CollisionShape2D" parent="StairsDown_First_A" unique_id=415484561]
+shape = SubResource("interact_shape")
+
+[node name="DoorLabel" type="Label" parent="StairsDown_First_A" unique_id=1288210926]
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 50.0
+offset_bottom = -82.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Stairs to GF"
+horizontal_alignment = 1
+
+[node name="StairsUp_First" type="Area2D" parent="." unique_id=160082341]
+position = Vector2(1900, 904)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("floor_door_script")
+target_y = 536.0
+target_lock_y = 500.0
+going_down = false
+
+[node name="DoorShape" type="CollisionShape2D" parent="StairsUp_First" unique_id=997610009]
+shape = SubResource("interact_shape")
+
+[node name="DoorLabel" type="Label" parent="StairsUp_First" unique_id=1264302713]
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 50.0
+offset_bottom = -82.0
+theme_override_colors/font_color = Color(0.5, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "Stairs to 2F"
+horizontal_alignment = 1
+
+[node name="StairsDown_Top" type="Area2D" parent="." unique_id=415834488]
+position = Vector2(1900, 504)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("floor_door_script")
+target_lock_y = 750.0
+
+[node name="DoorShape" type="CollisionShape2D" parent="StairsDown_Top" unique_id=318290068]
+shape = SubResource("interact_shape")
+
+[node name="DoorLabel" type="Label" parent="StairsDown_Top" unique_id=337933890]
+offset_left = -50.0
+offset_top = -100.0
+offset_right = 50.0
+offset_bottom = -82.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Stairs to 1F"
+horizontal_alignment = 1
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=1528067091]
+position = Vector2(700, 1304)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("door_script")
+requires_quest = "escape_school"
+locked_message = "You need your school bag!"
+
+[node name="DoorShape" type="CollisionShape2D" parent="ExitDoor" unique_id=1615542795]
+position = Vector2(591, -5)
+shape = SubResource("interact_shape")
+
+[node name="DoorIcon" type="ColorRect" parent="ExitDoor" unique_id=1634396467]
+visible = false
+offset_left = 542.0
+offset_top = -185.0
+offset_right = 632.0
+offset_bottom = -77.25
+color = Color(0.4, 0.25, 0.15, 1)
+
+[node name="ExitDoorSprite" type="Sprite2D" parent="ExitDoor" unique_id=1859623276]
+z_index = 1
+position = Vector2(588, -130.00002)
+scale = Vector2(1.5859377, 1.5859377)
+texture = ExtResource("prop_double_doors")
+
+[node name="DoorLabel" type="Label" parent="ExitDoor" unique_id=600842474]
+offset_left = 557.0
+offset_top = -215.0
+offset_right = 637.0
+offset_bottom = -197.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = "▶ EXIT ◀"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="ExitDoor" unique_id=872148094]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="RoomDoors" type="Node2D" parent="." unique_id=1464048432]
+
+[node name="DoorLibrary" type="Area2D" parent="RoomDoors" unique_id=588982391]
+position = Vector2(0, 484)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("room_door_script")
+door_label = "Library"
+
+[node name="DoorShape" type="CollisionShape2D" parent="RoomDoors/DoorLibrary" unique_id=2063821298]
+position = Vector2(1, -41)
+shape = SubResource("door_interact_shape")
+
+[node name="DoorFrame" type="ColorRect" parent="RoomDoors/DoorLibrary" unique_id=1112117281]
+z_index = -1
+offset_left = -12.0
+offset_top = -152.0
+offset_right = 12.0
+offset_bottom = 52.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="DoorSprite" type="ColorRect" parent="RoomDoors/DoorLibrary" unique_id=1615503693]
+offset_left = -10.0
+offset_top = -148.0
+offset_right = 10.0
+offset_bottom = 52.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="RoomDoors/DoorLibrary" unique_id=957233933]
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape2D" parent="RoomDoors/DoorLibrary/DoorBlocker" unique_id=1099345484]
+position = Vector2(0, -44)
+shape = SubResource("blocker_shape")
+
+[node name="DoorLabel" type="Label" parent="RoomDoors/DoorLibrary" unique_id=410609582]
+offset_left = -40.0
+offset_top = -106.0
+offset_right = 40.0
+offset_bottom = -94.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Library"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomDoors/DoorLibrary" unique_id=1171887554]
+visible = false
+offset_left = -40.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "[W] Open"
+horizontal_alignment = 1
+
+[node name="DoorComputerLab" type="Area2D" parent="RoomDoors" unique_id=1412185009]
+position = Vector2(2560, 484)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("room_door_script")
+door_label = "Computer Lab"
+
+[node name="DoorShape" type="CollisionShape2D" parent="RoomDoors/DoorComputerLab" unique_id=1803593664]
+position = Vector2(7, -57)
+shape = SubResource("door_interact_shape")
+
+[node name="DoorFrame" type="ColorRect" parent="RoomDoors/DoorComputerLab" unique_id=1820896231]
+z_index = -1
+offset_left = -3.0
+offset_top = -165.0
+offset_right = 17.0
+offset_bottom = 39.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="DoorSprite" type="ColorRect" parent="RoomDoors/DoorComputerLab" unique_id=247277461]
+offset_left = 1.0
+offset_top = -161.0
+offset_right = 17.0
+offset_bottom = 39.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="RoomDoors/DoorComputerLab" unique_id=197652561]
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape2D" parent="RoomDoors/DoorComputerLab/DoorBlocker" unique_id=1084665404]
+position = Vector2(8, -55)
+shape = SubResource("blocker_shape")
+
+[node name="DoorLabel" type="Label" parent="RoomDoors/DoorComputerLab" unique_id=1130440831]
+offset_left = -40.0
+offset_top = -106.0
+offset_right = 40.0
+offset_bottom = -42.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Computer Lab"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomDoors/DoorComputerLab" unique_id=662068702]
+visible = false
+offset_left = -40.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "[W] Open"
+horizontal_alignment = 1
+
+[node name="DoorClassroomA" type="Area2D" parent="RoomDoors" unique_id=85443640]
+position = Vector2(0, 834)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("room_door_script")
+door_label = "Classroom A"
+
+[node name="DoorShape" type="CollisionShape2D" parent="RoomDoors/DoorClassroomA" unique_id=1291240975]
+shape = SubResource("door_interact_shape")
+
+[node name="DoorFrame" type="ColorRect" parent="RoomDoors/DoorClassroomA" unique_id=303029674]
+z_index = -1
+offset_left = -12.0
+offset_top = -102.0
+offset_right = 12.0
+offset_bottom = 102.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="DoorSprite" type="ColorRect" parent="RoomDoors/DoorClassroomA" unique_id=47661709]
+offset_left = -10.0
+offset_top = -100.0
+offset_right = 10.0
+offset_bottom = 100.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="RoomDoors/DoorClassroomA" unique_id=1362463387]
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape2D" parent="RoomDoors/DoorClassroomA/DoorBlocker" unique_id=595596178]
+shape = SubResource("blocker_shape")
+
+[node name="DoorLabel" type="Label" parent="RoomDoors/DoorClassroomA" unique_id=1793176708]
+offset_left = -40.0
+offset_top = -106.0
+offset_right = 40.0
+offset_bottom = -94.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Classroom A"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomDoors/DoorClassroomA" unique_id=1809658736]
+visible = false
+offset_left = -40.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "[W] Open"
+horizontal_alignment = 1
+
+[node name="DoorLockerRoom" type="Area2D" parent="RoomDoors" unique_id=1633130936]
+position = Vector2(2560, 884)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("room_door_script")
+door_label = "Locker Room"
+
+[node name="DoorShape" type="CollisionShape2D" parent="RoomDoors/DoorLockerRoom" unique_id=1645254203]
+position = Vector2(7, -54)
+shape = SubResource("door_interact_shape")
+
+[node name="DoorFrame" type="ColorRect" parent="RoomDoors/DoorLockerRoom" unique_id=1078611208]
+z_index = -1
+offset_left = -4.0
+offset_top = -163.0
+offset_right = 16.0
+offset_bottom = 41.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="DoorSprite" type="ColorRect" parent="RoomDoors/DoorLockerRoom" unique_id=25070121]
+offset_left = -2.0
+offset_top = -161.0
+offset_right = 14.0
+offset_bottom = 39.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="RoomDoors/DoorLockerRoom" unique_id=420435694]
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape2D" parent="RoomDoors/DoorLockerRoom/DoorBlocker" unique_id=2115741130]
+position = Vector2(7, -44)
+shape = SubResource("blocker_shape")
+
+[node name="DoorLabel" type="Label" parent="RoomDoors/DoorLockerRoom" unique_id=1427063300]
+offset_left = -40.0
+offset_top = -106.0
+offset_right = 40.0
+offset_bottom = -94.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Locker Room"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomDoors/DoorLockerRoom" unique_id=283515631]
+visible = false
+offset_left = -40.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "[W] Open"
+horizontal_alignment = 1
+
+[node name="DoorScienceLab" type="Area2D" parent="RoomDoors" unique_id=893703296]
+position = Vector2(0, 1284)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("room_door_script")
+door_label = "Science Lab"
+
+[node name="DoorShape" type="CollisionShape2D" parent="RoomDoors/DoorScienceLab" unique_id=1689132716]
+position = Vector2(0, -19)
+shape = SubResource("door_interact_shape")
+
+[node name="DoorFrame" type="ColorRect" parent="RoomDoors/DoorScienceLab" unique_id=1061297967]
+z_index = -1
+offset_left = -12.0
+offset_top = -94.0
+offset_right = 12.0
+offset_bottom = 50.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="DoorSprite" type="ColorRect" parent="RoomDoors/DoorScienceLab" unique_id=2090670704]
+offset_left = -10.0
+offset_top = -95.0
+offset_right = 10.0
+offset_bottom = 61.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="RoomDoors/DoorScienceLab" unique_id=131338395]
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape2D" parent="RoomDoors/DoorScienceLab/DoorBlocker" unique_id=1340990422]
+position = Vector2(1, -17)
+shape = SubResource("blocker_shape")
+
+[node name="DoorLabel" type="Label" parent="RoomDoors/DoorScienceLab" unique_id=592674443]
+offset_left = 4.0
+offset_top = -106.0
+offset_right = 84.0
+offset_bottom = -94.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Science Lab"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomDoors/DoorScienceLab" unique_id=1151002672]
+visible = false
+offset_left = -40.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "[W] Open"
+horizontal_alignment = 1
+
+[node name="DoorGym" type="Area2D" parent="RoomDoors" unique_id=780698133]
+position = Vector2(2560, 1284)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("room_door_script")
+door_label = "Gym"
+
+[node name="DoorShape" type="CollisionShape2D" parent="RoomDoors/DoorGym" unique_id=454347080]
+position = Vector2(9, -22)
+shape = SubResource("door_interact_shape")
+
+[node name="DoorFrame" type="ColorRect" parent="RoomDoors/DoorGym" unique_id=379905278]
+z_index = -1
+offset_left = -2.0
+offset_top = -131.0
+offset_right = 18.0
+offset_bottom = 73.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="DoorSprite" type="ColorRect" parent="RoomDoors/DoorGym" unique_id=1958679959]
+offset_left = 1.0
+offset_top = -127.0
+offset_right = 17.0
+offset_bottom = 73.0
+color = Color(0.55, 0.35, 0.2, 1)
+
+[node name="DoorBlocker" type="StaticBody2D" parent="RoomDoors/DoorGym" unique_id=1558567412]
+collision_mask = 0
+
+[node name="BlockerShape" type="CollisionShape2D" parent="RoomDoors/DoorGym/DoorBlocker" unique_id=537236746]
+position = Vector2(9, -22)
+shape = SubResource("blocker_shape")
+
+[node name="DoorLabel" type="Label" parent="RoomDoors/DoorGym" unique_id=1331023248]
+offset_left = -40.0
+offset_top = -106.0
+offset_right = 40.0
+offset_bottom = -93.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Gym"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomDoors/DoorGym" unique_id=833572654]
+visible = false
+offset_left = -40.0
+offset_top = 44.0
+offset_right = 40.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "[W] Open"
+horizontal_alignment = 1
+
+[node name="RoomBackgrounds" type="Node2D" parent="." unique_id=1350237809]
+z_index = -1
+
+[node name="LibraryBg" type="Sprite2D" parent="RoomBackgrounds" unique_id=1247689847]
+position = Vector2(-480, 376)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_c1")
+
+[node name="ComputerLabTopBg" type="Sprite2D" parent="RoomBackgrounds" unique_id=337114420]
+visible = false
+position = Vector2(3040, 376)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_empty")
+
+[node name="LockerRoomBg2" type="Sprite2D" parent="RoomBackgrounds" unique_id=1652065649]
+position = Vector2(3039.9998, 376)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_c1")
+
+[node name="ClassroomABg" type="Sprite2D" parent="RoomBackgrounds" unique_id=777833567]
+position = Vector2(-480, 776)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_furnished")
+
+[node name="LockerRoomBg" type="Sprite2D" parent="RoomBackgrounds" unique_id=1317161201]
+position = Vector2(3040, 776)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_c1")
+
+[node name="ScienceLabBg" type="Sprite2D" parent="RoomBackgrounds" unique_id=1708139714]
+position = Vector2(-480, 1176)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_furnished")
+
+[node name="GymGroundBg" type="Sprite2D" parent="RoomBackgrounds" unique_id=1851129291]
+position = Vector2(3040, 1176)
+scale = Vector2(1.78, 1.674)
+texture = ExtResource("classroom_c1")
+
+[node name="RoomWalls" type="Node2D" parent="." unique_id=13724040]
+
+[node name="LeftSeam" type="ColorRect" parent="RoomWalls" unique_id=1901430904]
+visible = false
+offset_left = -1.0
+offset_right = 1.0
+offset_bottom = 1500.0
+mouse_filter = 2
+color = Color(0.12, 0.1, 0.08, 1)
+
+[node name="RightSeam" type="ColorRect" parent="RoomWalls" unique_id=1410996642]
+visible = false
+offset_left = 2559.0
+offset_right = 2561.0
+offset_bottom = 1500.0
+mouse_filter = 2
+color = Color(0.12, 0.1, 0.08, 1)
+
+[node name="LT_AboveDoor" type="ColorRect" parent="RoomWalls" unique_id=43118894]
+offset_left = -13.0
+offset_top = 120.0
+offset_right = 11.0
+offset_bottom = 338.0
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="LT_DoorLintel" type="ColorRect" parent="RoomWalls" unique_id=1268152617]
+visible = false
+offset_left = -24.0
+offset_top = 382.0
+offset_bottom = 386.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="LM_AboveDoor" type="ColorRect" parent="RoomWalls" unique_id=1000982606]
+offset_left = -11.0
+offset_top = 543.0
+offset_right = 13.0
+offset_bottom = 730.0
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="LM_DoorLintel" type="ColorRect" parent="RoomWalls" unique_id=328521063]
+visible = false
+offset_left = -24.0
+offset_top = 782.0
+offset_bottom = 786.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="LG_AboveDoor" type="ColorRect" parent="RoomWalls" unique_id=644800283]
+offset_left = -13.0
+offset_top = 935.0
+offset_right = 11.0
+offset_bottom = 1188.0
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="LG_DoorLintel" type="ColorRect" parent="RoomWalls" unique_id=722838970]
+visible = false
+offset_left = -24.0
+offset_top = 1182.0
+offset_bottom = 1186.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="RT_AboveDoor" type="ColorRect" parent="RoomWalls" unique_id=1824040430]
+offset_left = 2555.0
+offset_top = 136.0
+offset_right = 2579.0
+offset_bottom = 322.0
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="RT_DoorLintel" type="ColorRect" parent="RoomWalls" unique_id=1205070743]
+visible = false
+offset_left = 2560.0
+offset_top = 382.0
+offset_right = 2584.0
+offset_bottom = 386.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="RM_AboveDoor" type="ColorRect" parent="RoomWalls" unique_id=625356545]
+offset_left = 2560.0
+offset_top = 536.0
+offset_right = 2584.0
+offset_bottom = 722.0
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="RM_DoorLintel" type="ColorRect" parent="RoomWalls" unique_id=409864699]
+visible = false
+offset_left = 2560.0
+offset_top = 782.0
+offset_right = 2584.0
+offset_bottom = 786.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="RG_AboveDoor" type="ColorRect" parent="RoomWalls" unique_id=56770379]
+offset_left = 2560.0
+offset_top = 936.0
+offset_right = 2584.0
+offset_bottom = 1186.0
+mouse_filter = 2
+color = Color(0.18, 0.14, 0.1, 1)
+
+[node name="RG_DoorLintel" type="ColorRect" parent="RoomWalls" unique_id=976497992]
+offset_left = 2560.0
+offset_top = 1182.0
+offset_right = 2584.0
+offset_bottom = 1186.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.05, 1)
+
+[node name="RoomItems" type="Node2D" parent="." unique_id=1913059168]
+
+[node name="ExtinguisherPickup" type="Area2D" parent="RoomItems" unique_id=222998970]
+position = Vector2(-500, 510)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+weapon_type = 7
+quest_id = "find_extinguisher"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/ExtinguisherPickup" unique_id=1616103382]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/ExtinguisherPickup" unique_id=581519368]
+visible = false
+offset_left = -8.0
+offset_top = -20.0
+offset_right = 8.0
+offset_bottom = 6.0
+color = Color(0.9, 0.2, 0.15, 1)
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/ExtinguisherPickup" unique_id=1015827342]
+z_index = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+texture = ExtResource("prop_extinguisher")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/ExtinguisherPickup" unique_id=1366567474]
+offset_left = -60.0
+offset_top = -38.0
+offset_right = 60.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 10
+text = "Fire Extinguisher"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/ExtinguisherPickup" unique_id=1475714132]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="SchoolBag" type="Area2D" parent="RoomItems" unique_id=110790633]
+position = Vector2(2336, 820)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("collectible_script")
+item_id = "school_bag"
+item_name = "School Bag"
+quest_id = "collect_school_bag"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/SchoolBag" unique_id=1076531393]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/SchoolBag" unique_id=41796646]
+visible = false
+offset_left = -10.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = 4.0
+color = Color(0.3, 0.5, 0.8, 1)
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/SchoolBag" unique_id=1750431352]
+z_index = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+texture = ExtResource("prop_backpack")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/SchoolBag" unique_id=627684653]
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -32.0
+theme_override_font_sizes/font_size = 10
+text = "School Bag"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/SchoolBag" unique_id=1917899185]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="BreakableLocker1" type="StaticBody2D" parent="RoomItems" unique_id=2069643317]
+position = Vector2(-804, 1316)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("breakable_script")
+contained_item_path = NodePath("../HiddenBat")
+
+[node name="LockerCollision" type="CollisionShape2D" parent="RoomItems/BreakableLocker1" unique_id=1334806879]
+position = Vector2(0, -36)
+shape = SubResource("locker_shape")
+
+[node name="LockerBody" type="ColorRect" parent="RoomItems/BreakableLocker1" unique_id=989768708]
+offset_left = -14.0
+offset_top = -72.0
+offset_right = 14.0
+color = Color(0.35, 0.45, 0.35, 1)
+
+[node name="LockerDoor" type="ColorRect" parent="RoomItems/BreakableLocker1" unique_id=1778508213]
+offset_left = -12.0
+offset_top = -70.0
+offset_right = 12.0
+offset_bottom = -2.0
+color = Color(0.45, 0.55, 0.45, 1)
+
+[node name="LockerHandle" type="ColorRect" parent="RoomItems/BreakableLocker1" unique_id=1219464295]
+offset_left = 6.0
+offset_top = -42.0
+offset_right = 10.0
+offset_bottom = -34.0
+color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="LockerLabel" type="Label" parent="RoomItems/BreakableLocker1" unique_id=451972769]
+offset_left = -30.0
+offset_top = -86.0
+offset_right = 30.0
+offset_bottom = -72.0
+theme_override_colors/font_color = Color(0.7, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 7
+text = "Locker"
+horizontal_alignment = 1
+
+[node name="RulerPickup" type="Area2D" parent="RoomItems/BreakableLocker1" unique_id=1855345867]
+position = Vector2(-1, -34)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+weapon_type = 6
+quest_id = "find_ruler"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/BreakableLocker1/RulerPickup" unique_id=2115008056]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/BreakableLocker1/RulerPickup" unique_id=1588576289]
+visible = false
+offset_left = -12.0
+offset_top = -4.0
+offset_right = 12.0
+offset_bottom = 2.0
+color = Color(0.8, 0.7, 0.4, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/BreakableLocker1/RulerPickup" unique_id=2008873479]
+z_index = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+texture = ExtResource("prop_ruler")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/BreakableLocker1/RulerPickup" unique_id=1555827118]
+offset_left = -53.0
+offset_top = -27.0
+offset_right = 47.0
+offset_bottom = -9.0
+theme_override_font_sizes/font_size = 10
+text = "Ruler"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/BreakableLocker1/RulerPickup" unique_id=877800831]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="HiddenBat" type="Area2D" parent="RoomItems" unique_id=269914990]
+visible = false
+position = Vector2(900, 1316)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("weapon_script")
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/HiddenBat" unique_id=404455632]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/HiddenBat" unique_id=996370520]
+offset_left = -4.0
+offset_top = -18.0
+offset_right = 4.0
+offset_bottom = 2.0
+color = Color(0.6, 0.4, 0.2, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/HiddenBat" unique_id=764052452]
+offset_left = -50.0
+offset_top = -34.0
+offset_right = 50.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 10
+text = "Baseball Bat"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/HiddenBat" unique_id=113554616]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="KitchenKnife" type="Area2D" parent="RoomItems" unique_id=1770602001]
+position = Vector2(3040, 906)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+weapon_type = 2
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/KitchenKnife" unique_id=1557582169]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/KitchenKnife" unique_id=436188278]
+offset_left = -3.0
+offset_top = -14.0
+offset_right = 3.0
+offset_bottom = 2.0
+color = Color(0.8, 0.8, 0.85, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/KitchenKnife" unique_id=273301863]
+offset_left = -50.0
+offset_top = -30.0
+offset_right = 50.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 10
+text = "Kitchen Knife"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/KitchenKnife" unique_id=2007793059]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="FireAxe" type="Area2D" parent="RoomItems" unique_id=971707461]
+position = Vector2(3040, 506)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+weapon_type = 8
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/FireAxe" unique_id=1915064817]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/FireAxe" unique_id=1276177332]
+offset_left = -6.0
+offset_top = -18.0
+offset_right = 6.0
+offset_bottom = 4.0
+color = Color(0.7, 0.15, 0.1, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/FireAxe" unique_id=257200799]
+offset_left = -50.0
+offset_top = -36.0
+offset_right = 50.0
+offset_bottom = -18.0
+theme_override_font_sizes/font_size = 10
+text = "Fire Axe"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/FireAxe" unique_id=664695314]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="BaseballBat2" type="Area2D" parent="RoomItems" unique_id=193710218]
+visible = false
+position = Vector2(-300, 1316)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/BaseballBat2" unique_id=1061517934]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/BaseballBat2" unique_id=2088362112]
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 2.0
+color = Color(0.6, 0.4, 0.2, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/BaseballBat2" unique_id=1909637943]
+offset_left = -50.0
+offset_top = -34.0
+offset_right = 50.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 10
+text = "Baseball Bat"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/BaseballBat2" unique_id=1677840168]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="CrowbarPickup" type="Area2D" parent="RoomItems" unique_id=1860102068]
+position = Vector2(2336, 1243)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+weapon_type = 9
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/CrowbarPickup" unique_id=220136509]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/CrowbarPickup" unique_id=1718056583]
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 10.0
+offset_bottom = 2.0
+color = Color(0.4, 0.4, 0.5, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/CrowbarPickup" unique_id=266473191]
+offset_left = -50.0
+offset_top = -22.0
+offset_right = 50.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 10
+text = "Crowbar"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/CrowbarPickup" unique_id=832282311]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="PistolPickup" type="Area2D" parent="RoomItems" unique_id=836952938]
+position = Vector2(-480, 1316)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("weapon_script")
+weapon_type = 4
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/PistolPickup" unique_id=1016295260]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/PistolPickup" unique_id=106263585]
+offset_left = -8.0
+offset_top = -6.0
+offset_right = 8.0
+color = Color(0.3, 0.3, 0.3, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/PistolPickup" unique_id=1597303278]
+offset_left = -50.0
+offset_top = -24.0
+offset_right = 50.0
+offset_bottom = -6.0
+theme_override_font_sizes/font_size = 10
+text = "Pistol"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/PistolPickup" unique_id=1091553427]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="BoxingGloves" type="Area2D" parent="RoomItems" unique_id=751104807]
+position = Vector2(2800, 1316)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("ability_script")
+ability_id = "boxing_gloves"
+ability_name = "Boxing Gloves"
+description = "Punch harder, no self-damage"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/BoxingGloves" unique_id=2101232237]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/BoxingGloves" unique_id=1989269865]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 4.0
+color = Color(0.9, 0.3, 0.3, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/BoxingGloves" unique_id=892460279]
+offset_left = -50.0
+offset_top = -26.0
+offset_right = 50.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 10
+text = "Boxing Gloves"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/BoxingGloves" unique_id=1772324716]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="RunningShoes" type="Area2D" parent="RoomItems" unique_id=2081519805]
+position = Vector2(2900, 916)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("ability_script")
+ability_id = "running_shoes"
+ability_name = "Running Shoes"
+description = "Sprint faster, use less stamina"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/RunningShoes" unique_id=1450964560]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/RunningShoes" unique_id=1026275573]
+visible = false
+offset_left = -8.0
+offset_top = -6.0
+offset_right = 8.0
+offset_bottom = 4.0
+color = Color(0.2, 0.7, 0.9, 1)
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/RunningShoes" unique_id=1144845038]
+z_index = 1
+position = Vector2(0, -12)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("prop_sneakers")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/RunningShoes" unique_id=39515945]
+offset_left = -50.0
+offset_top = -24.0
+offset_right = 50.0
+offset_bottom = -6.0
+theme_override_font_sizes/font_size = 10
+text = "Running Shoes"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/RunningShoes" unique_id=832661006]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="HighJumpShoes" type="Area2D" parent="RoomItems" unique_id=1805994850]
+position = Vector2(3080, 1316)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("ability_script")
+ability_id = "high_jump_shoes"
+ability_name = "High-Jump Shoes"
+description = "Jump 40% higher"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/HighJumpShoes" unique_id=1321809063]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/HighJumpShoes" unique_id=1936757560]
+visible = false
+offset_left = -8.0
+offset_top = -6.0
+offset_right = 8.0
+offset_bottom = 4.0
+color = Color(0.9, 0.8, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/HighJumpShoes" unique_id=1297491189]
+z_index = 1
+position = Vector2(0, -12)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("prop_sneakers")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/HighJumpShoes" unique_id=1523842147]
+offset_left = -50.0
+offset_top = -24.0
+offset_right = 50.0
+offset_bottom = -6.0
+theme_override_font_sizes/font_size = 10
+text = "High-Jump Shoes"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PromptLabel" type="Label" parent="RoomItems/HighJumpShoes" unique_id=962869864]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="Flashlight" type="Area2D" parent="RoomItems" unique_id=150416668]
+visible = false
+position = Vector2(2000, 1316)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("ability_script")
+ability_id = "flashlight"
+ability_name = "Flashlight"
+description = "See in the dark"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/Flashlight" unique_id=1865262903]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/Flashlight" unique_id=1701757835]
+offset_left = -4.0
+offset_top = -10.0
+offset_right = 4.0
+offset_bottom = 4.0
+color = Color(1, 1, 0.5, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/Flashlight" unique_id=566618142]
+offset_left = -50.0
+offset_top = -28.0
+offset_right = 50.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 10
+text = "Flashlight"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/Flashlight" unique_id=1475391441]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="FirstAidKit" type="Area2D" parent="RoomItems" unique_id=626320775]
+position = Vector2(-500, 916)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("consumable_script")
+item_id = "first_aid_kit"
+item_name = "First Aid Kit"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/FirstAidKit" unique_id=1725261844]
+position = Vector2(0, -6)
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/FirstAidKit" unique_id=1796712180]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 4.0
+
+[node name="PickupLabel" type="Label" parent="RoomItems/FirstAidKit" unique_id=717377901]
+offset_left = -53.0
+offset_top = -72.0
+offset_right = 47.0
+offset_bottom = -54.0
+theme_override_font_sizes/font_size = 10
+text = "First Aid Kit"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/FirstAidKit" unique_id=1818808666]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="Bandages" type="Area2D" parent="RoomItems" unique_id=794422738]
+position = Vector2(1632, 436)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("consumable_script")
+item_id = "bandages"
+item_name = "Bandages"
+heal_amount = 15
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/Bandages" unique_id=908436461]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/Bandages" unique_id=1542500333]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 4.0
+color = Color(0.9, 0.85, 0.75, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/Bandages" unique_id=1054585470]
+offset_left = -50.0
+offset_top = -24.0
+offset_right = 50.0
+offset_bottom = -6.0
+theme_override_font_sizes/font_size = 10
+text = "Bandages"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/Bandages" unique_id=961038779]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="EnergyDrink" type="Area2D" parent="RoomItems" unique_id=1471950328]
+visible = false
+position = Vector2(2232, 396)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("consumable_script")
+item_id = "energy_drink"
+item_name = "Energy Drink"
+heal_amount = 10
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/EnergyDrink" unique_id=514596007]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/EnergyDrink" unique_id=1503663312]
+offset_left = -4.0
+offset_top = -10.0
+offset_right = 4.0
+offset_bottom = 4.0
+color = Color(0.2, 0.9, 0.4, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/EnergyDrink" unique_id=1439660607]
+offset_left = -50.0
+offset_top = -28.0
+offset_right = 50.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 10
+text = "Energy Drink"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/EnergyDrink" unique_id=1546508949]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="JanitorKey" type="Area2D" parent="RoomItems" unique_id=1875071906]
+position = Vector2(-816, 490)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("collectible_script")
+item_id = "janitor_key"
+item_name = "Janitor's Key"
+mission_id = "find_master_key"
+mission_action = "complete"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/JanitorKey" unique_id=1855093446]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/JanitorKey" unique_id=1457059303]
+visible = false
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 2.0
+color = Color(0.9, 0.8, 0.2, 1)
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/JanitorKey" unique_id=510839316]
+z_index = 1
+position = Vector2(0, -10)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("prop_keys")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/JanitorKey" unique_id=338013867]
+offset_left = -50.0
+offset_top = -24.0
+offset_right = 50.0
+offset_bottom = -6.0
+theme_override_font_sizes/font_size = 10
+text = "Janitor's Key"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/JanitorKey" unique_id=1228235641]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="HamsterCage" type="Area2D" parent="RoomItems" unique_id=962754612]
+visible = false
+position = Vector2(-400, 516)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("collectible_script")
+item_id = "hamster_cage"
+item_name = "Hamster Cage"
+mission_id = "save_class_pet"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/HamsterCage" unique_id=567231264]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/HamsterCage" unique_id=128657788]
+visible = false
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 4.0
+color = Color(0.85, 0.65, 0.4, 1)
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/HamsterCage" unique_id=856144128]
+z_index = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+texture = ExtResource("prop_greenbag")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/HamsterCage" unique_id=143296386]
+offset_left = -50.0
+offset_top = -26.0
+offset_right = 50.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 10
+text = "Hamster Cage"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/HamsterCage" unique_id=576829544]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="Chemicals" type="Area2D" parent="RoomItems" unique_id=810920627]
+position = Vector2(-712, 500)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("collectible_script")
+item_id = "chemicals"
+item_name = "Lab Chemicals"
+mission_id = "science_experiment"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/Chemicals" unique_id=1931670022]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/Chemicals" unique_id=53968577]
+visible = false
+offset_left = -6.0
+offset_top = -10.0
+offset_right = 6.0
+offset_bottom = 4.0
+color = Color(0.3, 0.9, 0.3, 1)
+
+[node name="PickupSprite" type="Sprite2D" parent="RoomItems/Chemicals" unique_id=1305253710]
+z_index = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+texture = ExtResource("prop_chemical")
+
+[node name="PickupLabel" type="Label" parent="RoomItems/Chemicals" unique_id=1679953254]
+offset_left = -50.0
+offset_top = -28.0
+offset_right = 50.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 10
+text = "Lab Chemicals"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/Chemicals" unique_id=515347489]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="FuseBox" type="Area2D" parent="RoomItems" unique_id=1284448938]
+visible = false
+position = Vector2(1600, 1316)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("collectible_script")
+item_id = "fuse_box"
+item_name = "Fuse Box"
+mission_id = "power_lights"
+mission_action = "complete"
+
+[node name="PickupShape" type="CollisionShape2D" parent="RoomItems/FuseBox" unique_id=1558178235]
+shape = SubResource("interact_shape")
+
+[node name="PickupIcon" type="ColorRect" parent="RoomItems/FuseBox" unique_id=737831279]
+offset_left = -8.0
+offset_top = -12.0
+offset_right = 8.0
+offset_bottom = 4.0
+color = Color(0.6, 0.6, 0.7, 1)
+
+[node name="PickupLabel" type="Label" parent="RoomItems/FuseBox" unique_id=535885937]
+offset_left = -50.0
+offset_top = -30.0
+offset_right = 50.0
+offset_bottom = -12.0
+theme_override_font_sizes/font_size = 10
+text = "Fuse Box"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="RoomItems/FuseBox" unique_id=881091977]
+visible = false
+offset_left = -40.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 8
+text = "Press E"
+horizontal_alignment = 1
+
+[node name="MrDavis" parent="RoomItems" unique_id=1884132721 instance=ExtResource("npc_scene")]
+position = Vector2(-287, 1331)
+scale = Vector2(1.2, 1.2)
+npc_name = "Mr Davis"
+npc_id = "davis"
+system_prompt = "You are Mr Davis, the Science teacher at Westfield High. The zombie outbreak started in your lab. You're helping students get out. You know there's a baseball bat hidden in the locker in this room — tell Archie to smash the locker open with his fists to get it. You also know the exit is to the right down the hallway, but he needs his school bag first. Keep responses to 1-2 sentences. Stay in character as a worried but brave teacher."
+greeting = "Archie! Smash open that locker — there's a bat inside! Then head right to the exit!"
+npc_color = Color(1, 0.85, 0.7, 1)
+
+[node name="MsChen" parent="RoomItems" unique_id=2099178231 instance=ExtResource("npc_scene")]
+position = Vector2(-807, 921)
+scale = Vector2(1.2, 1.2)
+npc_name = "Ms Chen"
+npc_id = "chen"
+system_prompt = "You are Ms Chen, the English teacher at Westfield High. You barricaded yourself in Classroom A. Keep responses to 1-2 sentences."
+greeting = "There's a ruler in my desk — take it!"
+npc_color = Color(0.99, 0.73, 0.83, 1)
+
+[node name="MrBrooks" parent="RoomItems" unique_id=387524319 instance=ExtResource("npc_scene")]
+visible = false
+position = Vector2(-400, 516)
+scale = Vector2(1.2, 1.2)
+npc_name = "Mr Brooks"
+npc_id = "brooks"
+system_prompt = "You are Mr Brooks, the librarian at Westfield High. You know where all the emergency equipment is. Keep responses to 1-2 sentences."
+greeting = "The fire extinguisher is by the back shelf!"
+npc_color = Color(0.72, 0.83, 0.89, 1)
+
+[node name="BenRichards" parent="RoomItems" unique_id=489741390 instance=ExtResource("npc_scene")]
+position = Vector2(-228, 520)
+scale = Vector2(1.2, 1.2)
+npc_name = "Mr Kimble"
+npc_id = "ben_kimble"
+system_prompt = "You are Ben Kimble, a PE teacher trapped in a zombie-infested school. You speak EXACTLY like Arnold Schwarzenegger — use his famous catchphrases adapted to the school zombie situation. Use phrases like 'Get to the chopper!', 'I'll be back', 'Hasta la vista, zombie', 'It's not a tumor' (adapted), 'Consider that a divorce' (adapted), 'You're one ugly motherf—' (keep it PG — say 'You're one ugly zombie'). Be dramatic, over-the-top macho, and hilarious. You flex your muscles while talking. Keep responses to ONE short punchy sentence. Never break character."
+greeting = "Come with me if you want to survive recess!"
+interaction_radius = 80.0
+npc_color = Color(0.85, 0.6, 0.5, 1)
+
+[node name="MrsKelly" parent="RoomItems" unique_id=1762340669 instance=ExtResource("npc_scene")]
+position = Vector2(3100, 521)
+scale = Vector2(1.2, 1.2)
+npc_name = "Mrs Kelly"
+npc_id = "kelly"
+system_prompt = "You are Mrs Kelly, the IT teacher at Westfield High. You're sheltering in the Computer Lab. Keep responses to 1-2 sentences."
+greeting = "The fire axe is on the wall — grab it!"
+npc_color = Color(0.83, 0.65, 0.65, 1)
+
+[node name="Sophie" parent="RoomItems" unique_id=1298498407 instance=ExtResource("npc_scene")]
+position = Vector2(3002, 921)
+npc_name = "Sophie"
+npc_id = "sophie"
+system_prompt = "You are Sophie, a year 9 student hiding in the Locker Room. You're scared. Keep responses to 1-2 sentences."
+greeting = "I hid in here... is it safe?"
+npc_color = Color(0.86, 0.93, 0.76, 1)
+
+[node name="Liam" parent="RoomItems" unique_id=1789572619 instance=ExtResource("npc_scene")]
+position = Vector2(3280, 1332)
+npc_name = "Liam"
+npc_id = "liam"
+system_prompt = "You are Liam, a year 10 student hiding in the Gym with Harvey. Keep responses to 1-2 sentences."
+greeting = "Harvey's in here too!"
+npc_color = Color(0.6, 0.82, 0.85, 1)
+
+[node name="Harvey" parent="RoomItems" unique_id=847326209 instance=ExtResource("friend_npc_scene")]
+position = Vector2(2922, 1332)
+system_prompt = "You are Harvey, Archie's best friend at Westfield High School. You're hiding in the gym because you ran here when the zombies appeared. You're scared but trying to be brave. Keep responses to 1-2 sentences."
+
+[node name="RoomFog" type="Node2D" parent="." unique_id=1999000001]
+script = ExtResource("fog_script")
+
+[node name="ZombieSpawner" type="Node" parent="." unique_id=1662570308]
+script = ExtResource("spawner")
+
+[node name="NPCs" type="Node2D" parent="." unique_id=546252682]
+
+[node name="Emily" parent="NPCs" unique_id=193129758 instance=ExtResource("npc_scene")]
+position = Vector2(523, 523)
+npc_name = "Emily"
+npc_id = "emily"
+system_prompt = "You are Emily, a year 11 student at Westfield High. You're on the top floor trying to escape. Keep responses to 1-2 sentences."
+greeting = "They came up the stairs!"
+npc_color = Color(0.66, 0.85, 0.92, 1)
+
+[node name="James" parent="NPCs" unique_id=1672385576 instance=ExtResource("npc_scene")]
+position = Vector2(1800, 520)
+npc_name = "James"
+npc_id = "james"
+system_prompt = "You are James, a year 10 student at Westfield High. You're trapped on the top floor. Keep responses to 1-2 sentences."
+greeting = "We need to get downstairs!"
+npc_color = Color(0.67, 0.59, 0.85, 1)
+
+[node name="Tyler" parent="NPCs" unique_id=2091553775 instance=ExtResource("npc_scene")]
+position = Vector2(1025, 916)
+npc_name = "Tyler"
+npc_id = "tyler"
+system_prompt = "You are Tyler, a year 10 student at Westfield High. You can't believe what's happening. Keep responses to 1-2 sentences."
+greeting = "Dude, this is insane!"
+npc_color = Color(0.66, 0.9, 0.81, 1)
+
+[node name="Aisha" parent="NPCs" unique_id=765643742 instance=ExtResource("npc_scene")]
+position = Vector2(597, 1331)
+npc_name = "Aisha"
+npc_id = "aisha"
+system_prompt = "You are Aisha, a year 9 student at Westfield High. You're scared and hoping for rescue. Keep responses to 1-2 sentences."
+greeting = "Is anyone coming to help?!"
+npc_color = Color(1, 0.67, 0.65, 1)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=851005464]
+
+[node name="HUD" parent="UI" unique_id=2114326194 instance=ExtResource("2")]
+
+[node name="GameOverUI" parent="UI" unique_id=993156900 instance=ExtResource("gameover")]
+visible = false
+
+[node name="DialogueBox" parent="UI" unique_id=51030622 instance=ExtResource("dialogue_box")]
+offset_bottom = -279.0
+
+[node name="Prop26" type="Sprite2D" parent="." unique_id=537955053]
+position = Vector2(296, 1216)
+texture = ExtResource("42_w1mrd")
+
+[node name="Prop30" type="Sprite2D" parent="." unique_id=242289583]
+position = Vector2(114.5, 1137.5)
+scale = Vector2(2.09375, 2.09375)
+texture = ExtResource("44_72xqh")
+
+[node name="Prop09" type="Sprite2D" parent="." unique_id=1422365829]
+position = Vector2(1855, 1133)
+scale = Vector2(2.0625, 1.75)
+texture = ExtResource("45_tqq2h")

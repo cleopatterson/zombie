@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/player_frames.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/npc/friend_controller.gd" id="2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 20.0
+height = 72.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurtbox"]
+radius = 24.0
+height = 72.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 160.0
+
+[node name="FriendNPC" type="CharacterBody2D"]
+collision_layer = 64
+collision_mask = 1
+script = ExtResource("2")
+npc_name = "Harvey"
+npc_id = "harvey"
+greeting = "Archie! Dude, am I glad to see you! Get me out of here!"
+npc_color = Color(0.4, 0.6, 1.0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -38)
+scale = Vector2(2.5, 2.5)
+sprite_frames = ExtResource("1")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HurtboxArea" type="Area2D" parent="."]
+position = Vector2(0, -36)
+collision_layer = 128
+collision_mask = 0
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="HurtboxArea"]
+shape = SubResource("CapsuleShape2D_hurtbox")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="DetectionShape" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detection")

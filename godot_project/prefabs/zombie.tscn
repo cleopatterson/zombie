@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://bzombie0001"]
+
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/zombie_frames.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ai/zombie_controller.gd" id="2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 20.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 192.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(40, 60)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_contact"]
+radius = 14.0
+height = 70.0
+
+[node name="Zombie" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -56)
+scale = Vector2(3.5, 3.5)
+sprite_frames = ExtResource("1")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 66
+monitorable = false
+
+[node name="DetectionShape" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detection")
+
+[node name="AttackArea" type="Area2D" parent="."]
+position = Vector2(32, -50)
+collision_layer = 0
+collision_mask = 66
+
+[node name="AttackShape" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="ContactArea" type="Area2D" parent="."]
+position = Vector2(0, -50)
+collision_layer = 0
+collision_mask = 66
+monitorable = false
+
+[node name="ContactShape" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("CapsuleShape2D_contact")

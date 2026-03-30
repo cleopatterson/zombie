@@ -1,0 +1,89 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgameover01"]
+
+[ext_resource type="Script" path="res://scripts/ui/game_over_ui.gd" id="1"]
+
+[node name="GameOverUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+process_mode = 3
+script = ExtResource("1")
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -160.0
+offset_right = 150.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "YOU DIED"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+
+[node name="MessageLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "The zombies got you..."
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 7
+
+[node name="GradeLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="TitleRankLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 9
+
+[node name="BadgeLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 7
+
+[node name="StatsContainer" type="VBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="RetryButton" type="Button" parent="Panel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Retry"
+
+[node name="MenuButton" type="Button" parent="Panel/VBox/ButtonRow"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Main Menu"

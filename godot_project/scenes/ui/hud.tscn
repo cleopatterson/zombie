@@ -1,0 +1,498 @@
+[gd_scene format=3 uid="uid://bhud0000001"]
+
+[ext_resource type="Script" uid="uid://bgcm17gb2153o" path="res://scripts/ui/hud.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/school_new/props/prop_09.png" id="prop_clock"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/school_new/props/prop_19.png" id="prop_trophy"]
+
+[sub_resource type="StyleBoxFlat" id="glass_stats"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.07, 0.1, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.51, 0.35, 0.2)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="hp_bg"]
+bg_color = Color(0, 0, 0, 0.4)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="hp_fill"]
+bg_color = Color(0.77, 0.27, 0.27, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="sep_style"]
+bg_color = Color(0.31, 0.29, 0.22, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="stamina_bg"]
+bg_color = Color(0, 0, 0, 0.35)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="stamina_fill"]
+bg_color = Color(0.85, 0.75, 0.2, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="dur_bg"]
+bg_color = Color(0, 0, 0, 0.3)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="dur_fill"]
+bg_color = Color(0.53, 0.4, 0.13, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="glass_quest"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.07, 0.1, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.51, 0.35, 0.2)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="chrome_style"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.06, 0.06, 0.1, 0.95)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.42, 0.3, 0.35)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="send_normal"]
+bg_color = Color(0.39, 0.37, 0.27, 0.25)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.51, 0.35, 0.25)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="send_hover"]
+bg_color = Color(0.47, 0.43, 0.31, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0.67, 0.47, 0.45)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="chat_div"]
+bg_color = Color(0.55, 0.51, 0.35, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="chat_normal"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0, 0, 0, 0.25)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.29, 0.22, 0.2)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="chat_focus"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0, 0, 0, 0.35)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.51, 0.35, 0.4)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="inv_panel_style"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07, 0.07, 0.1, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.51, 0.35, 0.3)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="HUD" type="Control" unique_id=972524940]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="StatsPanel" type="PanelContainer" parent="." unique_id=431947012]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 114.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("glass_stats")
+
+[node name="VBox" type="VBoxContainer" parent="StatsPanel" unique_id=2134064410]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HpLabel" type="Label" parent="StatsPanel/VBox" unique_id=284104083]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.67, 0.47, 0.7)
+theme_override_colors/font_color = Color(0.86, 0.31, 0.31, 0.9)
+theme_override_font_sizes/font_size = 7
+text = "\u2764 HP"
+
+[node name="HealthBar" type="ProgressBar" parent="StatsPanel/VBox" unique_id=267630194]
+custom_minimum_size = Vector2(90, 5)
+layout_mode = 2
+theme_override_styles/background = SubResource("hp_bg")
+theme_override_styles/fill = SubResource("hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HpText" type="Label" parent="StatsPanel/VBox" unique_id=508063801]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.31, 0.31, 0.9)
+theme_override_font_sizes/font_size = 7
+text = "100 / 100"
+horizontal_alignment = 2
+
+[node name="WeaponSep" type="HSeparator" parent="StatsPanel/VBox" unique_id=1176768868]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+theme_override_constants/separation = 1
+theme_override_styles/separator = SubResource("sep_style")
+
+[node name="WeaponRow" type="HBoxContainer" parent="StatsPanel/VBox" unique_id=173960924]
+layout_mode = 2
+
+[node name="WeaponLabel" type="Label" parent="StatsPanel/VBox/WeaponRow" unique_id=2046156098]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+text = "Fists"
+
+[node name="BagTag" type="Label" parent="StatsPanel/VBox/WeaponRow" unique_id=401282392]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47, 0.78, 0.47, 0.8)
+theme_override_font_sizes/font_size = 7
+
+[node name="DurabilityBar" type="ProgressBar" parent="StatsPanel/VBox" unique_id=725303754]
+visible = false
+custom_minimum_size = Vector2(90, 3)
+layout_mode = 2
+theme_override_styles/background = SubResource("dur_bg")
+theme_override_styles/fill = SubResource("dur_fill")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="QuestPanel" type="PanelContainer" parent="." unique_id=335466773]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -70.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 34.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("glass_quest")
+
+[node name="VBox" type="VBoxContainer" parent="QuestPanel" unique_id=1358515795]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TimerRow" type="HBoxContainer" parent="QuestPanel/VBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 3
+
+[node name="TimerIcon" type="TextureRect" parent="QuestPanel/VBox/TimerRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("prop_clock")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TimerLabel" type="Label" parent="QuestPanel/VBox/TimerRow" unique_id=550431005]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "5:00"
+
+[node name="ScoreRow" type="HBoxContainer" parent="QuestPanel/VBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 3
+
+[node name="ScoreIcon" type="TextureRect" parent="QuestPanel/VBox/ScoreRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+texture = ExtResource("prop_trophy")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="QuestPanel/VBox/ScoreRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 10
+text = "0"
+
+[node name="ChromeBar" type="PanelContainer" parent="." unique_id=513669048]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -48.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("chrome_style")
+
+[node name="HBox" type="HBoxContainer" parent="ChromeBar" unique_id=1893314056]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SurvivorItem" type="Label" parent="ChromeBar/HBox" unique_id=461959132]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53, 0.87, 0.53, 1)
+theme_override_font_sizes/font_size = 10
+text = "Survivors: 8"
+
+[node name="Sep1" type="VSeparator" parent="ChromeBar/HBox" unique_id=1051880062]
+layout_mode = 2
+custom_minimum_size = Vector2(8, 0)
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("sep_style")
+
+[node name="FriendItem" type="Label" parent="ChromeBar/HBox" unique_id=2039739419]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47, 0.73, 0.93, 1)
+theme_override_font_sizes/font_size = 10
+text = "Harvey: ???"
+
+[node name="JournalDivider" type="VSeparator" parent="ChromeBar/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 1
+theme_override_styles/separator = SubResource("sep_style")
+
+[node name="JournalButton" type="Button" parent="ChromeBar/HBox"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.85, 0.4, 1.0)
+theme_override_colors/font_pressed_color = Color(1.0, 0.9, 0.5, 1.0)
+theme_override_colors/font_hover_color = Color(1.0, 0.95, 0.6, 1.0)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("send_normal")
+theme_override_styles/pressed = SubResource("send_normal")
+theme_override_styles/hover = SubResource("send_hover")
+theme_override_styles/focus = SubResource("send_hover")
+text = ""
+
+[node name="ChatDivider" type="VSeparator" parent="ChromeBar/HBox" unique_id=994135263]
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("chat_div")
+
+[node name="ChatInput" type="LineEdit" parent="ChromeBar/HBox" unique_id=1564129274]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.87, 0.87, 0.87, 1)
+theme_override_colors/font_placeholder_color = Color(0.63, 0.59, 0.43, 0.3)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("chat_normal")
+theme_override_styles/focus = SubResource("chat_focus")
+placeholder_text = "say something to a nearby NPC..."
+
+[node name="ChatSend" type="Button" parent="ChromeBar/HBox" unique_id=1131921080]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+theme_override_colors/font_color = Color(0.8, 0.77, 0.55, 0.8)
+theme_override_colors/font_pressed_color = Color(0.9, 0.87, 0.6, 0.9)
+theme_override_colors/font_hover_color = Color(1.0, 0.95, 0.7, 1.0)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("send_normal")
+theme_override_styles/pressed = SubResource("send_normal")
+theme_override_styles/hover = SubResource("send_hover")
+theme_override_styles/focus = SubResource("send_hover")
+text = "\u21b5"
+
+[node name="MessageLabel" type="Label" parent="." unique_id=876700279]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 40.0
+offset_right = 150.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="JournalOverlay" type="ColorRect" parent="."]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 0
+
+[node name="JournalPanel" type="PanelContainer" parent="JournalOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -155.0
+offset_right = 210.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("inv_panel_style")
+
+[node name="VBox" type="VBoxContainer" parent="JournalOverlay/JournalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleRow" type="HBoxContainer" parent="JournalOverlay/JournalPanel/VBox"]
+layout_mode = 2
+
+[node name="JournalTitle" type="Label" parent="JournalOverlay/JournalPanel/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.82, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "Journal"
+
+[node name="Spacer" type="Control" parent="JournalOverlay/JournalPanel/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="JournalCloseButton" type="Button" parent="JournalOverlay/JournalPanel/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 0.6)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("send_normal")
+theme_override_styles/hover = SubResource("send_hover")
+text = "ESC"
+
+[node name="TabRow" type="HBoxContainer" parent="JournalOverlay/JournalPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Tab0" type="Button" parent="JournalOverlay/JournalPanel/VBox/TabRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.58, 0.45, 0.7)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("send_normal")
+theme_override_styles/pressed = SubResource("send_normal")
+theme_override_styles/hover = SubResource("send_hover")
+theme_override_styles/focus = SubResource("send_hover")
+text = "Missions"
+
+[node name="Tab1" type="Button" parent="JournalOverlay/JournalPanel/VBox/TabRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.58, 0.45, 0.7)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("send_normal")
+theme_override_styles/pressed = SubResource("send_normal")
+theme_override_styles/hover = SubResource("send_hover")
+theme_override_styles/focus = SubResource("send_hover")
+text = "Map"
+
+[node name="Tab2" type="Button" parent="JournalOverlay/JournalPanel/VBox/TabRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.58, 0.45, 0.7)
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("send_normal")
+theme_override_styles/pressed = SubResource("send_normal")
+theme_override_styles/hover = SubResource("send_hover")
+theme_override_styles/focus = SubResource("send_hover")
+text = "Inventory"
+
+[node name="TabContent" type="VBoxContainer" parent="JournalOverlay/JournalPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="HintRow" type="Label" parent="JournalOverlay/JournalPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 0.4)
+theme_override_font_sizes/font_size = 7
+text = "TAB / ESC = close"
+horizontal_alignment = 1

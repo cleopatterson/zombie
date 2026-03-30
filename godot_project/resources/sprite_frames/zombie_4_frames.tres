@@ -1,0 +1,368 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c8qa8creqwtja"]
+
+[ext_resource type="Texture2D" uid="uid://dwtkr5oynwvk1" path="res://assets/sprites/zombies/zombie_4/Attack.png" id="z4_attack_sheet"]
+[ext_resource type="Texture2D" uid="uid://bfcgx6eoxxhhg" path="res://assets/sprites/zombies/zombie_4/Dead.png" id="z4_dead_sheet"]
+[ext_resource type="Texture2D" uid="uid://deqn36xa0cdi6" path="res://assets/sprites/zombies/zombie_4/Hurt.png" id="z4_hurt_sheet"]
+[ext_resource type="Texture2D" uid="uid://jmi6y4f6qhy1" path="res://assets/sprites/zombies/zombie_4/Idle.png" id="z4_idle_sheet"]
+[ext_resource type="Texture2D" uid="uid://cc5p8yxinjxeu" path="res://assets/sprites/zombies/zombie_4/Walk.png" id="z4_walk_sheet"]
+
+[sub_resource type="AtlasTexture" id="z4_damage_0"]
+atlas = ExtResource("z4_hurt_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_damage_1"]
+atlas = ExtResource("z4_hurt_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_damage_2"]
+atlas = ExtResource("z4_hurt_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_damage_3"]
+atlas = ExtResource("z4_hurt_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_death_0"]
+atlas = ExtResource("z4_dead_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_death_1"]
+atlas = ExtResource("z4_dead_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_death_2"]
+atlas = ExtResource("z4_dead_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_death_3"]
+atlas = ExtResource("z4_dead_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_death_4"]
+atlas = ExtResource("z4_dead_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_0"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_1"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_2"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_3"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_4"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_5"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_idle_6"]
+atlas = ExtResource("z4_idle_sheet")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_0"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_1"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_2"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_3"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_4"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_5"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_6"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_7"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_8"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_punch_9"]
+atlas = ExtResource("z4_attack_sheet")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_0"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_1"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_2"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_3"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_4"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_5"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_6"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_7"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_8"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_9"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_10"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="z4_walk_11"]
+atlas = ExtResource("z4_walk_sheet")
+region = Rect2(1408, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_damage_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_damage_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_damage_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_damage_3")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_death_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_death_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_death_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_death_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_death_4")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_punch_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_punch_9")
+}],
+"loop": false,
+"name": &"punch",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_11")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_idle_6")
+}],
+"loop": true,
+"name": &"wait",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("z4_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("z4_walk_11")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]

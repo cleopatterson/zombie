@@ -1,0 +1,639 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cta5p47y1gsu8"]
+
+[ext_resource type="Texture2D" uid="uid://ch3wrw8lf4706" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight01.png" id="0_0"]
+[ext_resource type="Texture2D" uid="uid://bq4tf7mb3ga5l" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight02.png" id="0_1"]
+[ext_resource type="Texture2D" uid="uid://c7xno3388euyy" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight03.png" id="0_2"]
+[ext_resource type="Texture2D" uid="uid://b5m31hly5bx5w" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight04.png" id="0_3"]
+[ext_resource type="Texture2D" uid="uid://drid0ek2262e4" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight05.png" id="0_4"]
+[ext_resource type="Texture2D" uid="uid://dmiwaynr25hh3" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight06.png" id="0_5"]
+[ext_resource type="Texture2D" uid="uid://xy5e2yhwosmp" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight07.png" id="0_6"]
+[ext_resource type="Texture2D" uid="uid://t8vnvmv8rthb" path="res://assets/sprites/player_prototype/ClimbRight/ClimbRight08.png" id="0_7"]
+[ext_resource type="Texture2D" uid="uid://doi7xowwrkw8t" path="res://assets/sprites/player_prototype/Combat/Hit/Hit01.png" id="1_0"]
+[ext_resource type="Texture2D" uid="uid://b23pr5yra21n3" path="res://assets/sprites/player_prototype/Combat/Hit/Hit02.png" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://nkgrl17wh81e" path="res://assets/sprites/player_prototype/Combat/Hit/Hit03.png" id="1_2"]
+[ext_resource type="Texture2D" uid="uid://dixprmgcikeml" path="res://assets/sprites/player_prototype/Die/Die01.png" id="2_0"]
+[ext_resource type="Texture2D" uid="uid://btkoeup1ftbbb" path="res://assets/sprites/player_prototype/Die/Die02.png" id="2_1"]
+[ext_resource type="Texture2D" uid="uid://cqau11urml1he" path="res://assets/sprites/player_prototype/Die/Die03.png" id="2_2"]
+[ext_resource type="Texture2D" uid="uid://d001bgonxrkrs" path="res://assets/sprites/player_prototype/Die/Die04.png" id="2_3"]
+[ext_resource type="Texture2D" uid="uid://cnr2b1tgji54k" path="res://assets/sprites/player_prototype/Die/Die05.png" id="2_4"]
+[ext_resource type="Texture2D" uid="uid://c7e8snif4blck" path="res://assets/sprites/player_prototype/Die/Die06.png" id="2_5"]
+[ext_resource type="Texture2D" uid="uid://ch24r6hsvavyi" path="res://assets/sprites/player_prototype/Die/Die07.png" id="2_6"]
+[ext_resource type="Texture2D" uid="uid://cu0g5g5q6j182" path="res://assets/sprites/player_prototype/Die/Die08.png" id="2_7"]
+[ext_resource type="Texture2D" uid="uid://nam0t1452lx2" path="res://assets/sprites/player_prototype/Die/Die09.png" id="2_8"]
+[ext_resource type="Texture2D" uid="uid://blopjcmpqrad1" path="res://assets/sprites/player_prototype/JumpFall/JumpFall01.png" id="3_0"]
+[ext_resource type="Texture2D" uid="uid://y2geprtttdrd" path="res://assets/sprites/player_prototype/Idle/Idle01.png" id="4_0"]
+[ext_resource type="Texture2D" uid="uid://dyw7g6lbb2h" path="res://assets/sprites/player_prototype/Idle/Idle02.png" id="4_1"]
+[ext_resource type="Texture2D" uid="uid://chlbexaukd0rw" path="res://assets/sprites/player_prototype/Idle/Idle03.png" id="4_2"]
+[ext_resource type="Texture2D" uid="uid://b6q4iwwvme0j6" path="res://assets/sprites/player_prototype/Idle/Idle04.png" id="4_3"]
+[ext_resource type="Texture2D" uid="uid://bn5sk86xcws5m" path="res://assets/sprites/player_prototype/Idle/Idle05.png" id="4_4"]
+[ext_resource type="Texture2D" uid="uid://dmvggn448r3gb" path="res://assets/sprites/player_prototype/Idle/Idle06.png" id="4_5"]
+[ext_resource type="Texture2D" uid="uid://b8q8380224qpj" path="res://assets/sprites/player_prototype/Idle/Idle07.png" id="4_6"]
+[ext_resource type="Texture2D" uid="uid://xplbh36becxm" path="res://assets/sprites/player_prototype/Jump/Jump01.png" id="5_0"]
+[ext_resource type="Texture2D" uid="uid://bmj6wiae5l5bq" path="res://assets/sprites/player_prototype/Jump/Jump02.png" id="5_1"]
+[ext_resource type="Texture2D" uid="uid://k8sncxx84q7t" path="res://assets/sprites/player_prototype/Jump/Jump03.png" id="5_2"]
+[ext_resource type="Texture2D" uid="uid://ltc4gx7ic2ei" path="res://assets/sprites/player_prototype/Land/Land01.png" id="6_0"]
+[ext_resource type="Texture2D" uid="uid://brbfagoid7nmu" path="res://assets/sprites/player_prototype/Land/Land02.png" id="6_1"]
+[ext_resource type="Texture2D" uid="uid://7cpqhhui5q63" path="res://assets/sprites/player_prototype/Roll/Roll01.png" id="7_0"]
+[ext_resource type="Texture2D" uid="uid://o6uauduwfonr" path="res://assets/sprites/player_prototype/Roll/Roll02.png" id="7_1"]
+[ext_resource type="Texture2D" uid="uid://bmysn60ftf25c" path="res://assets/sprites/player_prototype/Roll/Roll03.png" id="7_2"]
+[ext_resource type="Texture2D" uid="uid://brtpyopxfd7dx" path="res://assets/sprites/player_prototype/Roll/Roll04.png" id="7_3"]
+[ext_resource type="Texture2D" uid="uid://68fe6jkflq1p" path="res://assets/sprites/player_prototype/Roll/Roll05.png" id="7_4"]
+[ext_resource type="Texture2D" uid="uid://ben6gjjwjxhxv" path="res://assets/sprites/player_prototype/Roll/Roll06.png" id="7_5"]
+[ext_resource type="Texture2D" uid="uid://co6p2myfr447g" path="res://assets/sprites/player_prototype/Roll/Roll07.png" id="7_6"]
+[ext_resource type="Texture2D" uid="uid://cgkqo2o8jmna5" path="res://assets/sprites/player_prototype/Roll/Roll08.png" id="7_7"]
+[ext_resource type="Texture2D" uid="uid://wmtyn28cbdgt" path="res://assets/sprites/player_prototype/Roll/Roll09.png" id="7_8"]
+[ext_resource type="Texture2D" uid="uid://rl7f37wtjesx" path="res://assets/sprites/player_prototype/Roll/Roll10.png" id="7_9"]
+[ext_resource type="Texture2D" uid="uid://buvvjftwxm7nj" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb01.png" id="8_0"]
+[ext_resource type="Texture2D" uid="uid://ctwu6wb3f4g4t" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb02.png" id="8_1"]
+[ext_resource type="Texture2D" uid="uid://bafonufsimen4" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb03.png" id="8_2"]
+[ext_resource type="Texture2D" uid="uid://dfum54uols5ue" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb04.png" id="8_3"]
+[ext_resource type="Texture2D" uid="uid://cit4biyhqsdby" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb05.png" id="8_4"]
+[ext_resource type="Texture2D" uid="uid://k0y6wbb1vp12" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb06.png" id="8_5"]
+[ext_resource type="Texture2D" uid="uid://cl1hbxx4r4e8w" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb07.png" id="8_6"]
+[ext_resource type="Texture2D" uid="uid://bxn0l3aykcl65" path="res://assets/sprites/player_prototype/LedgeClimb/LedgeClimb08.png" id="8_7"]
+[ext_resource type="Texture2D" uid="uid://cd3deieyddmgl" path="res://assets/sprites/player_prototype/Combat/Punch01/Punch0101.png" id="9_0"]
+[ext_resource type="Texture2D" uid="uid://0f36ftkf76vr" path="res://assets/sprites/player_prototype/Combat/Punch01/Punch0102.png" id="9_1"]
+[ext_resource type="Texture2D" uid="uid://cj6s6tk212brs" path="res://assets/sprites/player_prototype/Combat/Punch01/Punch0103.png" id="9_2"]
+[ext_resource type="Texture2D" uid="uid://c67ytwfrig512" path="res://assets/sprites/player_prototype/Combat/Punch01/Punch0104.png" id="9_3"]
+[ext_resource type="Texture2D" uid="uid://4nggyddetkqg" path="res://assets/sprites/player_prototype/Combat/Punch01/Punch0105.png" id="9_4"]
+[ext_resource type="Texture2D" uid="uid://dtp1bxh3sis1f" path="res://assets/sprites/player_prototype/Combat/Punch01/Punch0106.png" id="9_5"]
+[ext_resource type="Texture2D" uid="uid://b347iih8a15jp" path="res://assets/sprites/player_prototype/Sprint/Sprint01.png" id="10_0"]
+[ext_resource type="Texture2D" uid="uid://cx4c4une2co5r" path="res://assets/sprites/player_prototype/Sprint/Sprint02.png" id="10_1"]
+[ext_resource type="Texture2D" uid="uid://dj3dupx501sdj" path="res://assets/sprites/player_prototype/Sprint/Sprint03.png" id="10_2"]
+[ext_resource type="Texture2D" uid="uid://cu2atrwxvqkbg" path="res://assets/sprites/player_prototype/Sprint/Sprint04.png" id="10_3"]
+[ext_resource type="Texture2D" uid="uid://bcrsc7p8mx0do" path="res://assets/sprites/player_prototype/Sprint/Sprint05.png" id="10_4"]
+[ext_resource type="Texture2D" uid="uid://bmnlypfoqfmbi" path="res://assets/sprites/player_prototype/Sprint/Sprint06.png" id="10_5"]
+[ext_resource type="Texture2D" uid="uid://oolrxesegj0q" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash01.png" id="11_0"]
+[ext_resource type="Texture2D" uid="uid://077fousj5erm" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash02.png" id="11_1"]
+[ext_resource type="Texture2D" uid="uid://b3a4laf1ngrrd" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash03.png" id="11_2"]
+[ext_resource type="Texture2D" uid="uid://y7qp3xjeyqa8" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash04.png" id="11_3"]
+[ext_resource type="Texture2D" uid="uid://de2m663fqu77p" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash05.png" id="11_4"]
+[ext_resource type="Texture2D" uid="uid://dn55x48w1t48s" path="res://assets/sprites/player_prototype/Crouch/Crouch01.png" id="12_0"]
+[ext_resource type="Texture2D" uid="uid://drbk85vk0ysaq" path="res://assets/sprites/player_prototype/Crouch/Crouch02.png" id="12_1"]
+[ext_resource type="Texture2D" uid="uid://bfw82k18v7nnu" path="res://assets/sprites/player_prototype/Crouch/Crouch03.png" id="12_2"]
+[ext_resource type="Texture2D" uid="uid://c8fjsf5yhsiqw" path="res://assets/sprites/player_prototype/Crouch/Crouch04.png" id="12_3"]
+[ext_resource type="Texture2D" uid="uid://cn4fgmyw37ry8" path="res://assets/sprites/player_prototype/Crouch/Crouch05.png" id="12_4"]
+[ext_resource type="Texture2D" uid="uid://cd1sgbqh4pn7d" path="res://assets/sprites/player_prototype/Crouch/Crouch06.png" id="12_5"]
+[ext_resource type="Texture2D" uid="uid://ceaulumde6jk4" path="res://assets/sprites/player_prototype/Walk/Walk01.png" id="13_0"]
+[ext_resource type="Texture2D" uid="uid://ctd5j58ra4888" path="res://assets/sprites/player_prototype/Walk/Walk02.png" id="13_1"]
+[ext_resource type="Texture2D" uid="uid://b5rnshrf2spos" path="res://assets/sprites/player_prototype/Walk/Walk03.png" id="13_2"]
+[ext_resource type="Texture2D" uid="uid://jwuc0itqhc6w" path="res://assets/sprites/player_prototype/Walk/Walk04.png" id="13_3"]
+[ext_resource type="Texture2D" uid="uid://x58huw0ts1xq" path="res://assets/sprites/player_prototype/Walk/Walk05.png" id="13_4"]
+[ext_resource type="Texture2D" uid="uid://c8ig6h3se6su4" path="res://assets/sprites/player_prototype/Walk/Walk06.png" id="13_5"]
+[ext_resource type="Texture2D" uid="uid://cggf3uno623am" path="res://assets/sprites/player_prototype/Walk/Walk07.png" id="13_6"]
+[ext_resource type="Texture2D" uid="uid://bfo84ufqejs80" path="res://assets/sprites/player_prototype/Walk/Walk08.png" id="13_7"]
+[ext_resource type="Texture2D" uid="uid://d5fs585nys7i" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0101.png" id="14_0"]
+[ext_resource type="Texture2D" uid="uid://cigk3hs4bsxf3" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0102.png" id="14_1"]
+[ext_resource type="Texture2D" uid="uid://dr2a72vdg2or1" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0103.png" id="14_2"]
+[ext_resource type="Texture2D" uid="uid://csu0urdghnmla" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0104.png" id="14_3"]
+[ext_resource type="Texture2D" uid="uid://tofujfjuac5d" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0105.png" id="14_4"]
+[ext_resource type="Texture2D" uid="uid://6mapgk4ewd8a" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0106.png" id="14_5"]
+[ext_resource type="Texture2D" uid="uid://cl8ijx4sfwaqi" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0107.png" id="14_6"]
+[ext_resource type="Texture2D" uid="uid://dxjuabdkyj3a3" path="res://assets/sprites/player_prototype/Combat/SwordSlash01/SwordSlash0108.png" id="14_7"]
+[ext_resource type="Texture2D" uid="uid://gemqekhlp7c" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight01.png" id="15_0"]
+[ext_resource type="Texture2D" uid="uid://o08w7qvdpk68" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight02.png" id="15_1"]
+[ext_resource type="Texture2D" uid="uid://dwoi6upt3cj3q" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight03.png" id="15_2"]
+[ext_resource type="Texture2D" uid="uid://dnsxoh5bylgnk" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight04.png" id="15_3"]
+[ext_resource type="Texture2D" uid="uid://c54bkeiq6x4rc" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight05.png" id="15_4"]
+[ext_resource type="Texture2D" uid="uid://7hfbobtc4whv" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight06.png" id="15_5"]
+[ext_resource type="Texture2D" uid="uid://djflsvmkv07h5" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight07.png" id="15_6"]
+[ext_resource type="Texture2D" uid="uid://sfhi0yoep1a6" path="res://assets/sprites/player_prototype/ClimbUpRight/ClimbUpRight08.png" id="15_7"]
+[ext_resource type="Texture2D" uid="uid://ccsheuy5la0gk" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight01.png" id="16_0"]
+[ext_resource type="Texture2D" uid="uid://iinjwmmjwhap" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight02.png" id="16_1"]
+[ext_resource type="Texture2D" uid="uid://c5ykx0m55tnra" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight03.png" id="16_2"]
+[ext_resource type="Texture2D" uid="uid://sf6ia8v7tsb7" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight04.png" id="16_3"]
+[ext_resource type="Texture2D" uid="uid://ba624fnih36wg" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight05.png" id="16_4"]
+[ext_resource type="Texture2D" uid="uid://c3j3vxeq27e7j" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight06.png" id="16_5"]
+[ext_resource type="Texture2D" uid="uid://drn5ug5fmdlid" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight07.png" id="16_6"]
+[ext_resource type="Texture2D" uid="uid://claj6wbsw16mo" path="res://assets/sprites/player_prototype/ClimbDownRight/ClimbDownRight08.png" id="16_7"]
+[ext_resource type="Texture2D" uid="uid://jh7fuaad85g3" path="res://assets/sprites/player_prototype/Spin/Spin01.png" id="17_0"]
+[ext_resource type="Texture2D" uid="uid://bewfglb86jshg" path="res://assets/sprites/player_prototype/Spin/Spin02.png" id="17_1"]
+[ext_resource type="Texture2D" uid="uid://clffqlvop3luo" path="res://assets/sprites/player_prototype/Spin/Spin03.png" id="17_2"]
+[ext_resource type="Texture2D" uid="uid://mg0qm2qr5fj1" path="res://assets/sprites/player_prototype/Spin/Spin04.png" id="17_3"]
+[ext_resource type="Texture2D" uid="uid://bdc4sn20usm0u" path="res://assets/sprites/player_prototype/Spin/Spin05.png" id="17_4"]
+[ext_resource type="Texture2D" uid="uid://b7ir61f2itaj7" path="res://assets/sprites/player_prototype/Spin/Spin06.png" id="17_5"]
+[ext_resource type="Texture2D" uid="uid://dbyqmidp5r0fr" path="res://assets/sprites/player_prototype/Spin/Spin07.png" id="17_6"]
+[ext_resource type="Texture2D" uid="uid://deu32g65qpvv2" path="res://assets/sprites/player_prototype/Spin/Spin08.png" id="17_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Knockback/Knockback01.png" id="kb_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Knockback/Knockback02.png" id="kb_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Knockback/Knockback03.png" id="kb_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Knockback/Knockback04.png" id="kb_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Knockback/Knockback05.png" id="kb_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Knockback/Knockback06.png" id="kb_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push01.png" id="push_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push02.png" id="push_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push03.png" id="push_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push04.png" id="push_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push05.png" id="push_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push06.png" id="push_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push07.png" id="push_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Push/Push08.png" id="push_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunFire/GunFire01.png" id="gunfire_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunFire/GunFire02.png" id="gunfire_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunFire/GunFire03.png" id="gunfire_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunFire/GunFire04.png" id="gunfire_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunFire/GunFire05.png" id="gunfire_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk01.png" id="gunwalk_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk02.png" id="gunwalk_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk03.png" id="gunwalk_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk04.png" id="gunwalk_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk05.png" id="gunwalk_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk06.png" id="gunwalk_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk07.png" id="gunwalk_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunWalk/GunWalk08.png" id="gunwalk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun01.png" id="gunrun_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun02.png" id="gunrun_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun03.png" id="gunrun_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun04.png" id="gunrun_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun05.png" id="gunrun_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun06.png" id="gunrun_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun07.png" id="gunrun_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunRun/GunRun08.png" id="gunrun_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/GunAim/GunAim01.png" id="gunaim_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash01.png" id="slash_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash02.png" id="slash_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash03.png" id="slash_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash04.png" id="slash_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_prototype/Combat/StandingSlash/StandingSlash05.png" id="slash_5"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("0_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("0_7")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_7")
+}],
+"loop": true,
+"name": &"climb_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7")
+}],
+"loop": true,
+"name": &"climb_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8")
+}],
+"loop": false,
+"name": &"death",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_2")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1")
+}],
+"loop": false,
+"name": &"land",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_9")
+}],
+"loop": false,
+"name": &"pickup_ground",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7")
+}],
+"loop": false,
+"name": &"pickup_wall",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5")
+}],
+"loop": false,
+"name": &"punch",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_7")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_7")
+}],
+"loop": false,
+"name": &"sword_attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6")
+}],
+"loop": true,
+"name": &"talk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4")
+}],
+"loop": false,
+"name": &"use",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_5")
+}],
+"loop": true,
+"name": &"wait",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("kb_1")}, {"duration": 1.0, "texture": ExtResource("kb_2")}, {"duration": 1.0, "texture": ExtResource("kb_3")}, {"duration": 1.0, "texture": ExtResource("kb_4")}, {"duration": 1.0, "texture": ExtResource("kb_5")}, {"duration": 1.0, "texture": ExtResource("kb_6")}],
+"loop": false, "name": &"knockback", "speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("push_1")}, {"duration": 1.0, "texture": ExtResource("push_2")}, {"duration": 1.0, "texture": ExtResource("push_3")}, {"duration": 1.0, "texture": ExtResource("push_4")}, {"duration": 1.0, "texture": ExtResource("push_5")}, {"duration": 1.0, "texture": ExtResource("push_6")}, {"duration": 1.0, "texture": ExtResource("push_7")}, {"duration": 1.0, "texture": ExtResource("push_8")}],
+"loop": false, "name": &"push", "speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("slash_1")}, {"duration": 1.0, "texture": ExtResource("slash_2")}, {"duration": 1.0, "texture": ExtResource("slash_3")}, {"duration": 1.0, "texture": ExtResource("slash_4")}, {"duration": 1.0, "texture": ExtResource("slash_5")}],
+"loop": false, "name": &"sword_attack", "speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("gunfire_1")}, {"duration": 1.0, "texture": ExtResource("gunfire_2")}, {"duration": 1.0, "texture": ExtResource("gunfire_3")}, {"duration": 1.0, "texture": ExtResource("gunfire_4")}, {"duration": 1.0, "texture": ExtResource("gunfire_5")}],
+"loop": false, "name": &"gun_fire", "speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("gunwalk_1")}, {"duration": 1.0, "texture": ExtResource("gunwalk_2")}, {"duration": 1.0, "texture": ExtResource("gunwalk_3")}, {"duration": 1.0, "texture": ExtResource("gunwalk_4")}, {"duration": 1.0, "texture": ExtResource("gunwalk_5")}, {"duration": 1.0, "texture": ExtResource("gunwalk_6")}, {"duration": 1.0, "texture": ExtResource("gunwalk_7")}, {"duration": 1.0, "texture": ExtResource("gunwalk_8")}],
+"loop": true, "name": &"gun_walk", "speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("gunrun_1")}, {"duration": 1.0, "texture": ExtResource("gunrun_2")}, {"duration": 1.0, "texture": ExtResource("gunrun_3")}, {"duration": 1.0, "texture": ExtResource("gunrun_4")}, {"duration": 1.0, "texture": ExtResource("gunrun_5")}, {"duration": 1.0, "texture": ExtResource("gunrun_6")}, {"duration": 1.0, "texture": ExtResource("gunrun_7")}, {"duration": 1.0, "texture": ExtResource("gunrun_8")}],
+"loop": true, "name": &"gun_run", "speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("gunaim_1")}],
+"loop": true, "name": &"gun_aim", "speed": 1.0
+}]

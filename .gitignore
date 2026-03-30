@@ -48,6 +48,7 @@ Desktop.ini
 
 # Godot build artifacts (keep builds/web/ for Railway deployment)
 godot_project/builds/web/*.import
+godot_project/builds/web/index.pck
 godot_project/build/
 godot_project/web_export/
 

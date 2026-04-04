@@ -164,6 +164,9 @@ func on_zombie_killed(zombie: Node) -> void:
 	kill_score += pts
 	total_score += pts
 
+	# Notify combat narrator of the zombie type
+	CombatNarrator.on_zombie_killed(z_type)
+
 	var source: String = "kill"
 	if _combo_count >= 2:
 		source = "kill_combo"

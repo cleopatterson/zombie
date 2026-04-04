@@ -34,6 +34,9 @@ GameMaster="*res://scripts/systems/game_master.gd"
 AudioManager="*res://scripts/core/audio_manager.gd"
 NPCAIManager="*res://scripts/npc/npc_ai_manager.gd"
 ScoreManager="*res://scripts/systems/score_manager.gd"
+AIDirector="*res://scripts/systems/ai_director.gd"
+ProceduralMissions="*res://scripts/systems/procedural_missions.gd"
+CombatNarrator="*res://scripts/systems/combat_narrator.gd"
 
 [display]
 

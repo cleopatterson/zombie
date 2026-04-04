@@ -15,8 +15,8 @@ signal scenario_ready(scenario: Dictionary)
 signal scenario_failed
 
 ## Set to false to skip all AI calls and use the rich random fallback immediately.
-## This is the default for fast, reliable gameplay — set to true to enable Claude/Ollama.
-const USE_AI_SCENARIO: bool = false
+## Enabled by default with Gemma 4 — reliable structured output for scenario generation.
+const USE_AI_SCENARIO: bool = true
 
 const MAX_RETRIES := 2
 const SCENARIO_CACHE_PATH := "user://scenario_cache.json"

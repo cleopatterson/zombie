@@ -69,6 +69,9 @@ func start_game() -> void:
 	QuestTracker.reset()
 	ScoreManager.reset()
 	NoiseSystem.clear()
+	AIDirector.reset()
+	ProceduralMissions.reset()
+	CombatNarrator.reset()
 	change_state(GameState.PLAYING)
 	AudioManager.start_ambient()
 

@@ -6,7 +6,7 @@ const OLLAMA_BASE_URL := "http://127.0.0.1:11434"
 const GENERATE_ENDPOINT := "/api/generate"
 const CHAT_ENDPOINT := "/api/chat"
 const TAGS_ENDPOINT := "/api/tags"
-const MODEL := "gemma3:4b"
+const MODEL := "gemma4:12b"
 const TIMEOUT_SEC := 10.0
 const POOL_SIZE := 4  # Slots 0-2 for generate, slot 3 reserved for chat
 

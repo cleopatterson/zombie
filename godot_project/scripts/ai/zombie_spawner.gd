@@ -56,7 +56,8 @@ func _process(delta: float) -> void:
 
 	_spawn_timer -= delta
 	if _spawn_timer <= 0.0:
-		_spawn_timer = spawn_interval
+		# AI Director modulates spawn interval based on current intensity
+		_spawn_timer = spawn_interval / AIDirector.spawn_rate_multiplier
 		_passive_spawn()
 
 func _passive_spawn() -> void:
@@ -106,35 +107,9 @@ func _get_safe_spawn_point() -> Dictionary:
 	return {}
 
 func _pick_zombie_type() -> int:
-	var elapsed: float = GameManager.elapsed_time
-	var roll: float = randf()
-
-	if elapsed < 60.0:  # 0-1 min: mostly shamblers, some runners
-		if roll < 0.7:
-			return GameConstants.ZombieType.SHAMBLER
-		return GameConstants.ZombieType.RUNNER
-	elif elapsed < 120.0:  # 1-2 min: shamblers + runners + stalkers
-		if roll < 0.4:
-			return GameConstants.ZombieType.SHAMBLER
-		elif roll < 0.7:
-			return GameConstants.ZombieType.RUNNER
-		return GameConstants.ZombieType.STALKER
-	elif elapsed < 180.0:  # 2-3 min: all types, brutes appear
-		if roll < 0.3:
-			return GameConstants.ZombieType.SHAMBLER
-		elif roll < 0.55:
-			return GameConstants.ZombieType.RUNNER
-		elif roll < 0.8:
-			return GameConstants.ZombieType.STALKER
-		return GameConstants.ZombieType.BRUTE
-	else:  # 3+ min: full mix, more heavies
-		if roll < 0.25:
-			return GameConstants.ZombieType.SHAMBLER
-		elif roll < 0.5:
-			return GameConstants.ZombieType.RUNNER
-		elif roll < 0.75:
-			return GameConstants.ZombieType.STALKER
-		return GameConstants.ZombieType.BRUTE
+	# Delegate to AI Director for Gemma 4-powered adaptive spawn selection.
+	# The director adjusts weights based on player performance in real time.
+	return AIDirector.pick_zombie_type()
 
 func _spawn_zombie_at(pos: Vector2, ztype: int) -> void:
 	var zombie_scene: PackedScene = preload("res://prefabs/zombie.tscn")

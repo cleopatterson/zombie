@@ -6,7 +6,7 @@ const OLLAMA_BASE_URL := "http://127.0.0.1:11434"
 const GENERATE_ENDPOINT := "/api/generate"
 const CHAT_ENDPOINT := "/api/chat"
 const TAGS_ENDPOINT := "/api/tags"
-const MODEL := "gemma4:12b"
+const MODEL := "gemma4:26b"
 const TIMEOUT_SEC := 10.0
 const POOL_SIZE := 4  # Slots 0-2 for generate, slot 3 reserved for chat
 
@@ -69,7 +69,7 @@ func generate(prompt: String, system_prompt: String, callback: Callable) -> bool
 		"format": "json",
 		"options": {
 			"temperature": 0.2,
-			"num_predict": 128,
+			"num_predict": 192,
 		}
 	}
 
@@ -107,7 +107,7 @@ func chat(messages: Array[Dictionary], system_prompt: String, callback: Callable
 		"stream": false,
 		"options": {
 			"temperature": 0.7,
-			"num_predict": 256,
+			"num_predict": 384,
 		}
 	}
 

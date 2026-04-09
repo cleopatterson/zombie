@@ -84,6 +84,136 @@ func generate(prompt: String, system_prompt: String, callback: Callable) -> bool
 
 	return true
 
+## Gemma 4 thinking-mode generation. Uses <|think|> token for step-by-step
+## reasoning before emitting the final JSON. The reasoning trace is stripped
+## from the response, so callers get the same structured output as generate().
+## Ideal for strategic decisions (AI Director) where we want the model to
+## reason carefully but don't need the thoughts back.
+func generate_with_thinking(prompt: String, system_prompt: String, callback: Callable) -> bool:
+	if not is_available:
+		return false
+
+	var slot := _acquire_generate_slot()
+	if slot == -1:
+		return false
+
+	_callbacks[slot] = callback
+	_is_chat[slot] = false
+
+	# Prepend the Gemma 4 thinking sentinel to the prompt. Gemma 4 will emit
+	# <|think|>...</|think|> reasoning, then the final JSON. We strip the
+	# thinking trace in _on_request_completed.
+	var thinking_prompt: String = "<|think|>\n" + prompt
+
+	var body: Dictionary = {
+		"model": MODEL,
+		"prompt": thinking_prompt,
+		"system": system_prompt,
+		"stream": false,
+		"format": "json",
+		"options": {
+			"temperature": 0.3,
+			"num_predict": 512,  # room for reasoning + output
+			"think": true,       # Gemma 4 native thinking mode toggle
+		}
+	}
+
+	var json_body: String = JSON.stringify(body)
+	var headers: PackedStringArray = ["Content-Type: application/json"]
+	var url: String = OLLAMA_BASE_URL + GENERATE_ENDPOINT
+
+	var err: Error = _pool[slot].request(url, headers, HTTPClient.METHOD_POST, json_body)
+	if err != OK:
+		_release_slot(slot)
+		return false
+
+	return true
+
+## Gemma 4 native function calling. Pass a list of tool definitions (OpenAI-style
+## function schemas) and the model will return structured tool_calls instead of
+## hand-rolled JSON. This is more reliable than prompting for JSON format.
+##
+## tools: Array of {"type": "function", "function": {"name": "...", "description": "...", "parameters": {...}}}
+## The callback receives a Dictionary with the parsed tool call: {"name": "...", "arguments": {...}}
+func generate_with_tools(prompt: String, system_prompt: String, tools: Array, callback: Callable) -> bool:
+	if not is_available:
+		return false
+
+	# Tool calling uses the chat endpoint, but we route it through the
+	# generate slot pool (0-2) so many tool-call requests can run in parallel.
+	# Slot 3 stays reserved for long-form narrator/dialogue chat.
+	var slot := _acquire_generate_slot()
+	if slot == -1:
+		return false
+
+	_callbacks[slot] = callback
+	_is_chat[slot] = true  # chat response parsing handles tool_calls
+
+	var messages: Array = [
+		{"role": "system", "content": system_prompt},
+		{"role": "user", "content": prompt},
+	]
+
+	var body: Dictionary = {
+		"model": MODEL,
+		"messages": messages,
+		"tools": tools,
+		"stream": false,
+		"options": {
+			"temperature": 0.2,
+			"num_predict": 256,
+		}
+	}
+
+	var json_body: String = JSON.stringify(body)
+	var headers: PackedStringArray = ["Content-Type: application/json"]
+	var url: String = OLLAMA_BASE_URL + CHAT_ENDPOINT
+
+	var err: Error = _pool[slot].request(url, headers, HTTPClient.METHOD_POST, json_body)
+	if err != OK:
+		_release_slot(slot)
+		return false
+
+	return true
+
+## Multimodal generation — Gemma 4 natively handles images. Pass base64-encoded
+## PNG/JPEG data URIs in the images array. Used by the AI Director to analyze
+## actual screenshots of the game state.
+func generate_with_images(prompt: String, system_prompt: String, images: Array[String], callback: Callable) -> bool:
+	if not is_available:
+		return false
+
+	var slot := _acquire_generate_slot()
+	if slot == -1:
+		return false
+
+	_callbacks[slot] = callback
+	_is_chat[slot] = false
+
+	var body: Dictionary = {
+		"model": MODEL,
+		"prompt": prompt,
+		"system": system_prompt,
+		"images": images,  # Gemma 4 native multimodal input
+		"stream": false,
+		"format": "json",
+		"options": {
+			"temperature": 0.3,
+			"num_predict": 256,
+		}
+	}
+
+	var json_body: String = JSON.stringify(body)
+	var headers: PackedStringArray = ["Content-Type: application/json"]
+	var url: String = OLLAMA_BASE_URL + GENERATE_ENDPOINT
+
+	var err: Error = _pool[slot].request(url, headers, HTTPClient.METHOD_POST, json_body)
+	if err != OK:
+		_release_slot(slot)
+		return false
+
+	return true
+
 func chat(messages: Array[Dictionary], system_prompt: String, callback: Callable) -> bool:
 	if not is_available:
 		return false
@@ -155,8 +285,24 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 	var data: Dictionary = json.data
 
 	if is_chat_request:
-		# /api/chat format: {"message": {"role": "assistant", "content": "..."}}
+		# /api/chat format: {"message": {"role": "assistant", "content": "...", "tool_calls": [...]}}
 		var msg: Dictionary = data.get("message", {})
+
+		# Gemma 4 native function calling path — return normalized
+		# {"function": name, "args": arguments} so existing parsers just work.
+		if msg.has("tool_calls"):
+			var tool_calls: Array = msg.get("tool_calls", []) as Array
+			if tool_calls.size() > 0 and tool_calls[0] is Dictionary:
+				var tc: Dictionary = tool_calls[0] as Dictionary
+				var fn: Dictionary = tc.get("function", {}) as Dictionary
+				var normalized: Dictionary = {
+					"function": str(fn.get("name", "")),
+					"args": fn.get("arguments", {}),
+				}
+				if callback.is_valid():
+					callback.call(normalized)
+				return
+
 		var content: String = str(msg.get("content", ""))
 		if content.is_empty():
 			if callback.is_valid():
@@ -171,17 +317,36 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 				callback.call(null)
 			return
 
+		# Strip any Gemma 4 thinking-mode reasoning trace before parsing JSON.
+		# Gemma 4 emits <|think|>...</|think|> blocks when thinking mode is on.
+		var raw_response: String = str(data["response"])
+		var cleaned: String = _strip_thinking(raw_response)
+
 		# Parse the response JSON string
 		var response_json: JSON = JSON.new()
-		var resp_err: Error = response_json.parse(str(data["response"]))
+		var resp_err: Error = response_json.parse(cleaned)
 		if resp_err != OK:
 			# Return raw response text so AIManager can try regex extraction
 			if callback.is_valid():
-				callback.call(str(data["response"]))
+				callback.call(cleaned)
 			return
 
 		if callback.is_valid():
 			callback.call(response_json.data)
+
+## Strip Gemma 4 thinking-mode reasoning blocks from a response.
+## Handles both <|think|>...</|think|> and <think>...</think> variants.
+func _strip_thinking(text: String) -> String:
+	var result: String = text
+	# Remove <|think|>...</|think|> blocks (Gemma 4 native format)
+	var think_regex: RegEx = RegEx.new()
+	think_regex.compile("(?s)<\\|think\\|>.*?<\\|/think\\|>")
+	result = think_regex.sub(result, "", true)
+	# Also handle <think>...</think> variant
+	var alt_regex: RegEx = RegEx.new()
+	alt_regex.compile("(?s)<think>.*?</think>")
+	result = alt_regex.sub(result, "", true)
+	return result.strip_edges()
 
 func _check_health() -> void:
 	var req: HTTPRequest = HTTPRequest.new()

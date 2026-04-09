@@ -2,6 +2,105 @@ extends Node
 
 const QUERY_COOLDOWN := 1.5  # seconds between LLM queries per zombie (reduced for Gemma 4 speed)
 
+# Gemma 4 native function-calling tool schemas. Passed to Ollama's chat endpoint
+# so the model returns structured tool_calls instead of hand-rolled JSON.
+const ZOMBIE_TOOLS: Array = [
+	{
+		"type": "function",
+		"function": {
+			"name": "move_to",
+			"description": "Move toward a world position to chase or reposition.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"x": {"type": "number", "description": "Target X coordinate"},
+					"y": {"type": "number", "description": "Target Y coordinate"},
+				},
+				"required": ["x", "y"],
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "attack",
+			"description": "Attack a target within attack_range. Use 'player' or 'npc'.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"target": {"type": "string", "enum": ["player", "npc"]},
+				},
+				"required": ["target"],
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "wander",
+			"description": "Wander aimlessly in a direction.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"direction": {"type": "integer", "enum": [-1, 1], "description": "-1 = left, 1 = right"},
+				},
+				"required": ["direction"],
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "investigate",
+			"description": "Move toward a noise source or flanking position.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"x": {"type": "number"},
+					"y": {"type": "number"},
+				},
+				"required": ["x", "y"],
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "call_horde",
+			"description": "Roar loudly to summon nearby zombies (Brute only).",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"x": {"type": "number"},
+					"y": {"type": "number"},
+				},
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "idle",
+			"description": "Stand still and do nothing.",
+			"parameters": {"type": "object", "properties": {}},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "flee",
+			"description": "Flee in a direction (rarely used — zombies rarely retreat).",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"direction": {"type": "integer", "enum": [-1, 1]},
+				},
+				"required": ["direction"],
+			},
+		},
+	},
+]
+
 # New function-call format mapping to ZombieBrain.Action
 const FUNCTION_ACTION_MAP := {
 	"move_to": ZombieBrain.Action.CHASE,
@@ -158,7 +257,10 @@ func request_decision(zombie: Node2D, brain: ZombieBrain, zombie_pos: Vector2, s
 	_pending[zid] = true
 	_last_query_time[zid] = now
 
-	var sent: bool = OllamaClient.generate(prompt, system_prompt, _on_response.bind(zid, brain, zombie))
+	# Use Gemma 4 native function calling — structured tool_calls are more
+	# reliable than asking the model to emit hand-rolled JSON. If all slots
+	# are busy, fall through to the rule-based FallbackAI below.
+	var sent: bool = OllamaClient.generate_with_tools(prompt, system_prompt, ZOMBIE_TOOLS, _on_response.bind(zid, brain, zombie))
 	if not sent:
 		_pending.erase(zid)
 		FallbackAI.decide(brain, zombie_pos, stats, delta, zombie_type)

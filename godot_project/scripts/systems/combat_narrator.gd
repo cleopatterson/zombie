@@ -15,6 +15,13 @@ var _kill_streak: int = 0
 var _last_zombie_type: int = GameConstants.ZombieType.SHAMBLER
 var _journal_entries: Array[String] = []
 
+# Session event log — rolling timeline of significant events.
+# Gemma 4's 256K context window lets us include the full session history
+# in the game-over summary for richly personalized narratives.
+# Each entry: {"t": elapsed_time, "type": event_type, "detail": summary}
+var _session_events: Array[Dictionary] = []
+const MAX_SESSION_EVENTS: int = 200  # plenty of headroom for a full playthrough
+
 const NARRATOR_SYSTEM_PROMPT := """You are the narrator for a 2D zombie survival game set in a school. Generate SHORT, atmospheric flavor text for combat events and story moments.
 
 STYLE:
@@ -49,12 +56,36 @@ func _process(delta: float) -> void:
 func _on_score_event(_total: int, _delta: int, source: String) -> void:
 	if source == "kill" or source == "kill_combo":
 		_kill_streak += 1
+		# Log significant kills into the session history
+		if _last_zombie_type == GameConstants.ZombieType.BRUTE:
+			_log_event("kill", "killed a Brute")
+		elif _kill_streak >= KILL_STREAK_THRESHOLD:
+			_log_event("streak", "hit a %d-kill streak" % _kill_streak)
+
 		if _kill_streak >= KILL_STREAK_THRESHOLD and _can_narrate():
 			_request_narration("streak", {"streak_count": _kill_streak})
 		elif _kill_streak == 1 and _last_zombie_type == GameConstants.ZombieType.BRUTE and _can_narrate():
 			_request_narration("brute_down", {})
+	elif source == "quest":
+		_log_event("quest", "completed an objective")
 	elif source != "kill" and source != "kill_combo":
 		_kill_streak = 0
+
+## Append a significant event to the session timeline.
+## Automatically tagged with elapsed game time.
+func _log_event(event_type: String, detail: String) -> void:
+	_session_events.append({
+		"t": snappedf(GameManager.elapsed_time, 1.0),
+		"type": event_type,
+		"detail": detail,
+	})
+	# Cap to prevent runaway growth even with 256K context
+	if _session_events.size() > MAX_SESSION_EVENTS:
+		_session_events.pop_front()
+
+## Public helper so other systems (level, player) can log narrative beats.
+func log_event(event_type: String, detail: String) -> void:
+	_log_event(event_type, detail)
 
 func _on_combo_changed(combo_count: int, _multiplier: float) -> void:
 	if combo_count >= 5 and _can_narrate():
@@ -63,6 +94,7 @@ func _on_combo_changed(combo_count: int, _multiplier: float) -> void:
 		_kill_streak = 0
 
 func _on_act_changed(new_act: int) -> void:
+	_log_event("act_change", "escalated to Act %d" % new_act)
 	_request_narration("act_change", {"act": new_act})
 	# Generate a journal entry summarizing the previous act
 	_generate_journal_entry(new_act - 1)
@@ -171,9 +203,17 @@ func generate_game_over_summary(callback: Callable) -> void:
 		"friend_rescued": GameManager.friend_rescued,
 		"friend_alive": GameManager.friend_alive,
 		"npc_survivors": PopulationManager.npc_count,
+		# Full session event timeline — Gemma 4's 256K context can handle this
+		"session_timeline": _session_events,
+		"journal_entries": _journal_entries,
 	}
 
-	var prompt: String = "Write a 2-3 sentence dramatic summary of this player's run through the zombie school. Make it feel like the end of an episode. " + JSON.stringify(state)
+	var prompt: String = (
+		"Write a 3-4 sentence dramatic summary of this player's run through the zombie school. "
+		+ "Reference SPECIFIC events from their session_timeline to make it personal. "
+		+ "Make it feel like the end of an episode. Context:\n"
+		+ JSON.stringify(state)
+	)
 	OllamaClient.generate(prompt, NARRATOR_SYSTEM_PROMPT, func(data: Variant) -> void:
 		var text: String = ""
 		if data is Dictionary:
@@ -257,4 +297,5 @@ func reset() -> void:
 	_cooldown_timer = 0.0
 	_kill_streak = 0
 	_journal_entries.clear()
+	_session_events.clear()
 	_pending_narration = false

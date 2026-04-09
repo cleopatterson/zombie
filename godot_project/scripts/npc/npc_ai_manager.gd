@@ -5,6 +5,71 @@ extends Node
 
 const QUERY_COOLDOWN := 3.5  # seconds between LLM queries per NPC (reduced for Gemma 4 speed)
 
+# Gemma 4 native function-calling tool schemas. Using the chat/tools API lets
+# the model return structured tool_calls instead of hand-rolled JSON strings.
+const NPC_TOOLS: Array = [
+	{
+		"type": "function",
+		"function": {
+			"name": "goto",
+			"description": "Walk to an X position on your current floor.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"x": {"type": "number", "description": "Target X coordinate"},
+				},
+				"required": ["x"],
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "flee",
+			"description": "Run away from danger in a direction.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"direction": {"type": "integer", "enum": [-1, 1], "description": "-1 = left, 1 = right"},
+				},
+				"required": ["direction"],
+			},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "follow_player",
+			"description": "Follow the player at a safe distance.",
+			"parameters": {"type": "object", "properties": {}},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "hide",
+			"description": "Stay hidden in a safe room.",
+			"parameters": {"type": "object", "properties": {}},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "cower",
+			"description": "Freeze in fear, curl up and tremble (panic state).",
+			"parameters": {"type": "object", "properties": {}},
+		},
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "idle",
+			"description": "Stand still and wait.",
+			"parameters": {"type": "object", "properties": {}},
+		},
+	},
+]
+
 # Function → NPCController.State mapping
 const FUNCTION_STATE_MAP := {
 	"goto": NPCController.State.GOTO,
@@ -174,7 +239,9 @@ func request_decision(npc: NPCController) -> void:
 	_pending[nid] = true
 	_last_query_time[nid] = now
 
-	var sent: bool = OllamaClient.generate(prompt, system_prompt, _on_response.bind(nid, npc))
+	# Use Gemma 4 native function calling — structured tool_calls are more
+	# reliable than asking the model to emit hand-rolled JSON.
+	var sent: bool = OllamaClient.generate_with_tools(prompt, system_prompt, NPC_TOOLS, _on_response.bind(nid, npc))
 	if not sent:
 		_pending.erase(nid)
 

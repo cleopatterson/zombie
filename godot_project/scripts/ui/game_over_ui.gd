@@ -34,13 +34,29 @@ func _on_state_changed(new_state: GameManager.GameState) -> void:
 			title_label.add_theme_color_override("font_color", Color(1, 0.3, 0.3))
 			message_label.text = "The zombies got you..."
 			_build_stats(false)
+			_request_narrative_summary()
 			visible = true
 		GameManager.GameState.VICTORY:
 			_show_ending()
 			_build_stats(true)
+			_request_narrative_summary()
 			visible = true
 		_:
 			visible = false
+
+## Ask the CombatNarrator (Gemma 4) for a cinematic summary of the run.
+## Falls back to a template if Ollama is unavailable. Replaces the default
+## message_label once the response arrives.
+func _request_narrative_summary() -> void:
+	# Show a placeholder while Gemma 4 thinks
+	CombatNarrator.generate_game_over_summary(func(text: String) -> void:
+		if not is_instance_valid(self):
+			return
+		if text.is_empty():
+			return
+		message_label.text = text
+		message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	)
 
 func _show_ending() -> void:
 	match GameManager.last_ending:

@@ -9,6 +9,8 @@ signal director_decision(action: String, reason: String)
 
 const QUERY_COOLDOWN := 10.0  # seconds between LLM queries
 const FALLBACK_EVAL_COOLDOWN := 8.0  # rule-based fallback interval
+const VISION_QUERY_EVERY := 3       # use multimodal vision every Nth query
+const VISION_MAX_DIMENSION := 512   # downscale screenshots before sending
 
 enum Intensity { CALM, BUILDING, PEAK, RELENT }
 
@@ -16,6 +18,7 @@ var current_intensity: Intensity = Intensity.BUILDING
 var _query_timer: float = 0.0
 var _calm_duration: float = 0.0
 var _peak_duration: float = 0.0
+var _query_count: int = 0  # counts director queries to schedule vision calls
 
 # Spawn rate modifiers (applied by the level's spawn system)
 var spawn_rate_multiplier: float = 1.0
@@ -31,6 +34,15 @@ var _damage_window_timer: float = 0.0
 const DAMAGE_WINDOW := 15.0  # track damage over 15s windows
 
 const DIRECTOR_SYSTEM_PROMPT := """You are the AI Director for a 2D zombie survival game, controlling pacing and difficulty in real time. Your goal is to create a dramatic, fun experience — not to kill the player.
+
+REASONING PROCESS:
+Before responding, think step-by-step inside a <|think|>...</|think|> block about:
+1. What is the player's current state? (HP, stamina, kills, survival time)
+2. Are they struggling, dominating, or bored?
+3. What was the previous intensity and how long has it lasted?
+4. What would create the most dramatic arc right now — tension, relief, or escalation?
+5. What spawn composition fits that goal?
+After reasoning, emit the final JSON function call(s) only.
 
 Given the current game state as JSON, decide how to adjust the difficulty.
 
@@ -105,9 +117,61 @@ func _process(delta: float) -> void:
 			_fallback_evaluate()
 
 func _query_llm() -> void:
+	_query_count += 1
 	var state: Dictionary = _build_state()
 	var prompt: String = JSON.stringify(state)
-	OllamaClient.generate(prompt, DIRECTOR_SYSTEM_PROMPT, _on_response)
+
+	# Every Nth query, attach a downscaled screenshot so Gemma 4 can visually
+	# assess the battlefield (zombie clustering, player cornering, room layout)
+	# in addition to the raw state JSON. Other queries use plain thinking mode.
+	if _query_count % VISION_QUERY_EVERY == 0:
+		var shot: String = _capture_screenshot_base64()
+		if not shot.is_empty():
+			var vision_prompt: String = (
+				"Analyze the attached screenshot AND the state JSON to decide "
+				+ "the next pacing action. Look at where zombies are clustering, "
+				+ "whether the player looks cornered, and how much visual chaos is "
+				+ "on screen right now. State:\n" + prompt
+			)
+			var images: Array[String] = [shot]
+			if OllamaClient.generate_with_images(vision_prompt, DIRECTOR_SYSTEM_PROMPT, images, _on_response):
+				print("[AIDirector] Sent vision query (frame %d)" % _query_count)
+				return
+			# Vision send failed — fall through to text-only thinking mode
+
+	# Use Gemma 4 thinking mode — the director makes strategic pacing decisions
+	# that benefit from step-by-step reasoning. The reasoning trace is stripped
+	# by OllamaClient before the JSON is returned.
+	OllamaClient.generate_with_thinking(prompt, DIRECTOR_SYSTEM_PROMPT, _on_response)
+
+## Grab the current viewport, downscale to keep the base64 payload small,
+## and return it as a base64-encoded PNG ready for Ollama's image input.
+func _capture_screenshot_base64() -> String:
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return ""
+	var vp: Viewport = tree.root
+	if vp == null:
+		return ""
+	var tex: ViewportTexture = vp.get_texture()
+	if tex == null:
+		return ""
+	var img: Image = tex.get_image()
+	if img == null:
+		return ""
+
+	# Downscale so we don't ship a 10MB base64 blob every 30 seconds.
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	var max_dim: int = maxi(w, h)
+	if max_dim > VISION_MAX_DIMENSION:
+		var scale: float = float(VISION_MAX_DIMENSION) / float(max_dim)
+		img.resize(int(w * scale), int(h * scale), Image.INTERPOLATE_BILINEAR)
+
+	var png_bytes: PackedByteArray = img.save_png_to_buffer()
+	if png_bytes.is_empty():
+		return ""
+	return Marshalls.raw_to_base64(png_bytes)
 
 func _build_state() -> Dictionary:
 	var player_hp: int = 100
@@ -262,3 +326,4 @@ func reset() -> void:
 	_recent_damage_taken = 0
 	_recent_kills = 0
 	_damage_window_timer = 0.0
+	_query_count = 0
